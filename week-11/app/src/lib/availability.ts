@@ -1,5 +1,5 @@
 import { Booking } from './rooms';
-import { MINUTES_PER_DAY, MAX_BOOKING_MINUTES } from '../booking';
+import { availabilityReason, MINUTES_PER_DAY, MAX_BOOKING_MINUTES } from '../booking';
 
 export { MINUTES_PER_DAY, MAX_BOOKING_MINUTES };
 
@@ -18,11 +18,14 @@ export interface CheckInput {
 
 // The decision itself is made by canBook() in src/booking.ts and passed in as
 // `available`. This function only writes the message the page shows, so the
-// wording from Week 06 is kept. It never changes the bookings (AC5).
+// wording from Week 06 is kept. The reason comes from availabilityReason(), the one
+// place the rules live, so the card and the explanation always name the same reason
+// (review finding V2). It never changes the bookings (AC5).
 export function describeDecision(
   available: boolean,
-  { start, end, now, blocked, bookings }: CheckInput,
+  request: CheckInput,
 ): Decision {
+  const { start, end, now, bookings } = request;
   const duration = end - start;
   if (available) {
     return {
@@ -30,48 +33,49 @@ export function describeDecision(
       message: `Available for ${duration} min (${formatTime(start)}–${formatTime(end)}).`,
     };
   }
-  if (!(start > 0 && end > start && end <= MINUTES_PER_DAY)) {
-    return {
-      status: 'unavailable',
-      message: 'Interval is not valid.',
-      reason:
-        'Times must satisfy 0 < start < end, and end cannot exceed 24:00 (1440 min).',
-    };
+  switch (availabilityReason(request)) {
+    case 'invalid_time':
+      return {
+        status: 'unavailable',
+        message: 'Interval is not valid.',
+        reason:
+          'Times must satisfy 0 ≤ start < end, and end cannot exceed 24:00 (1440 min).',
+      };
+    case 'past_time':
+      return {
+        status: 'unavailable',
+        message: 'Start time is not in the future.',
+        reason: `The start time must be later than the current time (${formatTime(now)}).`,
+      };
+    case 'too_long':
+      return {
+        status: 'unavailable',
+        message: 'Booking is too long.',
+        reason: `Maximum booking length is ${MAX_BOOKING_MINUTES} minutes; you requested ${duration}.`,
+      };
+    case 'room_blocked':
+      return {
+        status: 'unavailable',
+        message: 'Room is blocked.',
+        reason: 'This room is currently blocked and cannot be booked.',
+      };
+    case 'overlap': {
+      const clash = bookings.find((b) => start < b.end && end > b.start);
+      return {
+        status: 'unavailable',
+        message: 'Interval overlaps an existing booking.',
+        reason: clash
+          ? `Conflicts with ${clash.bookedBy} (${formatTime(clash.start)}–${formatTime(clash.end)}). Touching endpoints are allowed.`
+          : 'The room has a booking that cannot be read, so the request is treated as conflicting.',
+      };
+    }
+    case 'available':
+      return {
+        status: 'unavailable',
+        message: 'Unavailable.',
+        reason: 'The request does not meet the booking rules.',
+      };
   }
-  if (start <= now) {
-    return {
-      status: 'unavailable',
-      message: 'Start time is not in the future.',
-      reason: `The start time must be later than the current time (${formatTime(now)}).`,
-    };
-  }
-  if (duration > MAX_BOOKING_MINUTES) {
-    return {
-      status: 'unavailable',
-      message: 'Booking is too long.',
-      reason: `Maximum booking length is ${MAX_BOOKING_MINUTES} minutes; you requested ${duration}.`,
-    };
-  }
-  if (blocked) {
-    return {
-      status: 'unavailable',
-      message: 'Room is blocked.',
-      reason: 'This room is currently blocked and cannot be booked.',
-    };
-  }
-  const clash = bookings.find((b) => start < b.end && end > b.start);
-  if (clash) {
-    return {
-      status: 'unavailable',
-      message: 'Interval overlaps an existing booking.',
-      reason: `Conflicts with ${clash.bookedBy} (${formatTime(clash.start)}–${formatTime(clash.end)}). Touching endpoints are allowed.`,
-    };
-  }
-  return {
-    status: 'unavailable',
-    message: 'Unavailable.',
-    reason: 'The request does not meet the booking rules.',
-  };
 }
 
 export function formatTime(minutes: number): string {
