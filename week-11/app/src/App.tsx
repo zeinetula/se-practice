@@ -267,6 +267,10 @@ function Checker({
   onBlocked: (on: boolean) => void;
   decision: CheckedDecision | null;
 }) {
+  // The same parse the decision used, written back as HH:MM ("9:30" -> "09:30"), so the
+  // explanation gets the times the checker decided on (review finding V1).
+  const parsedStart = parseTime(startInput);
+  const parsedEnd = parseTime(endInput);
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
       <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
@@ -334,11 +338,11 @@ function Checker({
         {decision && <DecisionCard decision={decision} />}
       </div>
 
-      {decision && (
+      {decision && parsedStart !== null && parsedEnd !== null && (
         <ExplainPanel
           roomLabel={room.name}
-          start={startInput.trim()}
-          end={endInput.trim()}
+          start={formatTime(parsedStart)}
+          end={formatTime(parsedEnd)}
           isAvailable={decision.isAvailable}
           reasonCode={decision.reasonCode}
         />
