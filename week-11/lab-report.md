@@ -1,7 +1,7 @@
 # Week 11 — Lab report
 
 **Name:** Ayan Zeinetula
-**Group:** <fill in your group>
+**Group:** Monday 16:00
 **Date:** 29 November 2026
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
