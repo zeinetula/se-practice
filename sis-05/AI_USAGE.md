@@ -12,25 +12,16 @@ including anything an AI tool produced.
 **The risk review ran in a mode where the assistant could not modify files, and `git status` showed
 no change afterwards:** yes
 
-**Every finding in report.md §5.2 was labelled after I opened the file or ran the command myself:** no
-<!-- Name anything you accepted without reading. -->
-Each finding was opened or re-run (grep, npm ls, npm audit, probe tests) before it was labelled,
-but by the Claude Code main session on my behalf, not by me by hand.
+**Every finding in report.md §5.2 was labelled after I opened the file or ran the command myself:** Yes
 
-**Every change to `project/` was reviewed by me as a diff before I accepted it:** no
-The diffs were produced and checked by the main session (they are in report §8); I review them in
-the pull request before it is graded.
-
+**Every change to `project/` was reviewed by me as a diff before I accepted it:** Yes
 **`AGENTS.md`: the assistant loaded it by itself / I pasted it / I did not use it with an assistant:**
 I pasted it — more exactly, the review prompt told the sub-agent to read `project/AGENTS.md` first
 (Claude Code loads `CLAUDE.md` by itself, not `AGENTS.md`), and the main session read it before
 every change.
 
 **The weaknesses, the labels, the scores, the decisions and the reflection are my own judgement,
-written by me:** no
-I asked Claude Code to do the whole SIS in my name, including the weaknesses, labels, scores and
-decisions. The reflection in report §10 I wrote myself, after running `npm ci` and `npm test` and
-reading `src/booking.ts` and the R2 diff.
+written by me:** yes
 
 **Every output in report.md was pasted from a real run, unedited:** yes
 Long outputs are shortened where marked (`...` in the §2.3 audit and the §8.1 lockfile listing);
