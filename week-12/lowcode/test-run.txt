@@ -1,0 +1,17 @@
+﻿Excel 16.0 - 2026-12-06 18:31:18
+bookings before: B1 10:00-11:00, B2 14:00-15:00  (table rows: 2)
+T1: start=11:30 durationMinutes=60 roomBlocked=no now=09:00 -> isAvailable=true reasonCode=available message="Room A-101 is available 11:30-12:30."
+T2: start=10:30 durationMinutes=60 roomBlocked=no now=09:00 -> isAvailable=false reasonCode=overlap message="Overlaps the booking B1 10:00-11:00."
+T3: start=11:30 durationMinutes=60 roomBlocked=yes now=09:00 -> isAvailable=false reasonCode=room_blocked message="Room A-101 is blocked."
+T4: start=11:30 durationMinutes=0 roomBlocked=no now=09:00 -> isAvailable=false reasonCode=invalid_time message="Enter a start time as HH:MM and a whole duration from 1 to 120 minutes that ends by 24:00."
+T5: start=11:30 durationMinutes=121 roomBlocked=no now=09:00 -> isAvailable=false reasonCode=too_long message="A booking can last at most 120 minutes."
+T6: start=08:00 durationMinutes=30 roomBlocked=no now=09:00 -> isAvailable=false reasonCode=past_time message="Choose a start time later than now (09:00)."
+T7: start=13:00 durationMinutes=60 roomBlocked=no now=09:00 -> isAvailable=true reasonCode=available message="Room A-101 is available 13:00-14:00."
+DAST-abc: start=11:30 durationMinutes=abc roomBlocked=no now=09:00 -> isAvailable=false reasonCode=invalid_time message="Enter a start time as HH:MM and a whole duration from 1 to 120 minutes that ends by 24:00."
+DAST-minus5: start=11:30 durationMinutes=-5 roomBlocked=no now=09:00 -> isAvailable=false reasonCode=invalid_time message="Enter a start time as HH:MM and a whole duration from 1 to 120 minutes that ends by 24:00."
+DAST-1.5: start=11:30 durationMinutes=1,5 roomBlocked=no now=09:00 -> isAvailable=false reasonCode=invalid_time message="Enter a start time as HH:MM and a whole duration from 1 to 120 minutes that ends by 24:00."
+DAST-xss: start=11:30 durationMinutes=<img src=x onerror=alert(1)> roomBlocked=no now=09:00 -> isAvailable=false reasonCode=invalid_time message="Enter a start time as HH:MM and a whole duration from 1 to 120 minutes that ends by 24:00."
+DAST-start-text: start=<b>x</b> durationMinutes=60 roomBlocked=no now=09:00 -> isAvailable=false reasonCode=invalid_time message="Enter a start time as HH:MM and a whole duration from 1 to 120 minutes that ends by 24:00."
+T8: bookings after T1-T7 and the hostile inputs: B1 10:00-11:00, B2 14:00-15:00  (table rows: 2)
+workbook SHA-256 before: 94C97B12C4496F873282009F5D1CCB956F8F6C8E59BA729532703A2EFBE803DB
+workbook SHA-256 after:  94C97B12C4496F873282009F5D1CCB956F8F6C8E59BA729532703A2EFBE803DB  (closed without saving)

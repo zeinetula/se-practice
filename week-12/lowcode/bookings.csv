@@ -1,0 +1,5 @@
+﻿id;start;end;room;overlapsRequest
+B1;10:00;11:00;Room A-101;ЛОЖЬ
+B2;14:00;15:00;Room A-101;ЛОЖЬ
+;;;;
+"B1 and B2 are fixed data. The checker only reads them; no request is ever written here.";;;;
