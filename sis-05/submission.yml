@@ -13,54 +13,55 @@ schema: 1
 assignment: "sis-05"            # do not edit
 
 student:
-  name:                         # as in the university register
-  student_id:                   # e.g. 00X000000
-  group:                        # your group code, as in the timetable
-  github:                       # username only, not a URL
+  name: "Ayan Zeinetula"
+  student_id: "24B031804"
+  group: "Monday 16:00"
+  github: "zeinetula"
 
 assistant:
-  tool:                         # the assistant you worked with, e.g. ChatGPT (web), Claude Code, Bolt.new
-  model:                        # exactly as in report.md section 1, or: not displayed
+  tool: "Claude Code (desktop app)"
+  model: "claude-opus-5-5 (review: claude-sonnet-5-5)"
 
 project:                        # exactly as in report.md section 1
-  name:                         # the project's name
-  language:                     # its main language, e.g. python, typescript, java, go
-  origin:                       # own | smart-campus | other
-  baseline_commit:              # the commit that brought the project in unchanged
+  name: "Smart Campus Room Availability Checker"
+  language: typescript
+  origin: smart-campus
+  baseline_commit: "08c1355"
 
 counts:                         # the checker prints these under --json "measured"
-  findings:                     # complete rows in report.md 5.2
-  risks:                        # rows in the register, 6.1
-  risks_confirmed:              # of those, how many are confirmed
-  exchanges:                    # complete exchanges in report.md section 11
+  findings: 10
+  risks: 9
+  risks_confirmed: 8
+  exchanges: 3
 
 decision:
-  pattern:                      # applied | not-warranted   from report.md 4.3
-  level:                        # 0 | 1 | 2 | 3   from report.md 7.2
-  top_two: []                   # the IDs from 6.2, highest first, e.g. [R1, R3]
-  mitigated: []                 # the two IDs of 8.1 and 8.2, e.g. [R1, R3]
-  release:                      # go | conditional | no-go
+  pattern: not-warranted
+  level: 2
+  top_two: [R1, R2]
+  mitigated: [R1, R2]
+  release: conditional
 
 checker:                        # from your LAST run of python tests/check_sis.py
-  pass:
-  fail:
-  error:
-  commit:                       # the commit you ran it at: git rev-parse --short HEAD
+  pass: 23
+  fail: 0
+  error: 0
+  commit: "e355cdd"
                                 # (normally the commit just before you commit this file — that is fine)
-  known_fails: []               # every check still FAIL or ERROR, as in report.md 11.4, e.g. [P6]
+  known_fails: []
 
 review_findings:
   # Three or more. One line each, and each one names what it is about: a risk ID (R1...),
   # an acceptance criterion (AC1-AC5), a readiness row (1a-3d), or a file.
   # Worthless:        "The AI found some risks that were not real"
   # Worth everything: "R1: splitter.py line 16 evals the shares field; test_R1 failed before the fix - confirmed"
-  -
-  -
-  -
+  - "R1: package.json listed @supabase/supabase-js with no import in src; test R1 failed before the removal; npm audit --omit=dev went from 1 high (ws) to 0 - confirmed"
+  - "R2: src/booking.ts lines 39 and 41 used 120 and 1440; with MAX_BOOKING_MINUTES = 90 a 100-minute request was available; test R2 failed before - confirmed"
+  - "src/intervals.ts: the review's claim that malformed bookings give a wrong available is unsupported - (-50, 2000) gives overlap, and its line 70 does not exist"
+  - "R5: src/explain.ts validateOutput rejects a correct explanation when the room label has a full stop or the word Unavailable - found by me, not by the AI"
 
 honesty:
-  baseline_unchanged:           # yes | no   project/ at the baseline commit is the project as it was
-  review_was_read_only:         # yes | no   the Task 4 review modified nothing
-  runs_unedited:                # yes | no   every output in report.md is pasted from a real run
-  no_secrets_or_personal_data:  # yes | no   nothing real in sis-05/
-  ai_usage_disclosed:           # yes | no   AI_USAGE.md and section 11 are complete
+  baseline_unchanged: yes
+  review_was_read_only: yes
+  runs_unedited: yes
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes
