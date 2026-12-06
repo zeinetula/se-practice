@@ -36,9 +36,9 @@ export function availabilityReason({ start, end, now, blocked, bookings }: {
   blocked: boolean;
   bookings: { start: number; end: number }[];
 }): ReasonCode {
-  if (!(0 <= start && start < end && end <= 1440)) return 'invalid_time';
+  if (!(0 <= start && start < end && end <= MINUTES_PER_DAY)) return 'invalid_time';
   if (!(start > now)) return 'past_time';
-  if (end - start > 120) return 'too_long';
+  if (end - start > MAX_BOOKING_MINUTES) return 'too_long';
   if (blocked) return 'room_blocked';
   for (const b of bookings) {
     // A malformed booking fails closed (Week 10, R4): the room's list cannot be trusted,
