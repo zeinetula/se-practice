@@ -1,6 +1,6 @@
 ﻿# Builds the Room A-101 workbook in Excel: two sheets, input cells with data validation,
 # a Bookings table and formula cells. No VBA, no macros: the saved file is a plain .xlsx.
-param([string]$Out = "C:\Users\ayanz\se-practice\week-12\lowcode\SmartCampus_A101.xlsx")
+param([string]$Out = (Join-Path $PSScriptRoot "..\SmartCampus_A101.xlsx"))
 $ErrorActionPreference = 'Stop'
 $xl = New-Object -ComObject Excel.Application
 $xl.Visible = $false
@@ -87,4 +87,8 @@ try {
 
 
 
+
+# After saving, Excel writes the folder path (with the Windows user name) and the Office account
+# name into the file. They were removed from the committed copy (report section 8, Secrets):
+# xl/workbook.xml x15ac:absPath and docProps/core.xml lastModifiedBy.
 

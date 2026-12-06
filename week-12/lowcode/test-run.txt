@@ -1,4 +1,4 @@
-﻿Excel 16.0 - 2026-12-06 18:31:18
+﻿Excel 16.0 - 2026-12-06 18:34:56
 bookings before: B1 10:00-11:00, B2 14:00-15:00  (table rows: 2)
 T1: start=11:30 durationMinutes=60 roomBlocked=no now=09:00 -> isAvailable=true reasonCode=available message="Room A-101 is available 11:30-12:30."
 T2: start=10:30 durationMinutes=60 roomBlocked=no now=09:00 -> isAvailable=false reasonCode=overlap message="Overlaps the booking B1 10:00-11:00."
@@ -13,5 +13,5 @@ DAST-1.5: start=11:30 durationMinutes=1,5 roomBlocked=no now=09:00 -> isAvailabl
 DAST-xss: start=11:30 durationMinutes=<img src=x onerror=alert(1)> roomBlocked=no now=09:00 -> isAvailable=false reasonCode=invalid_time message="Enter a start time as HH:MM and a whole duration from 1 to 120 minutes that ends by 24:00."
 DAST-start-text: start=<b>x</b> durationMinutes=60 roomBlocked=no now=09:00 -> isAvailable=false reasonCode=invalid_time message="Enter a start time as HH:MM and a whole duration from 1 to 120 minutes that ends by 24:00."
 T8: bookings after T1-T7 and the hostile inputs: B1 10:00-11:00, B2 14:00-15:00  (table rows: 2)
-workbook SHA-256 before: 94C97B12C4496F873282009F5D1CCB956F8F6C8E59BA729532703A2EFBE803DB
-workbook SHA-256 after:  94C97B12C4496F873282009F5D1CCB956F8F6C8E59BA729532703A2EFBE803DB  (closed without saving)
+workbook SHA-256 before: 5D922DFEA1B7F2BC688625D7212996D284993DBC77833A811F32D7ED94CAD229
+workbook SHA-256 after:  5D922DFEA1B7F2BC688625D7212996D284993DBC77833A811F32D7ED94CAD229  (closed without saving)

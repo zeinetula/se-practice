@@ -2,9 +2,9 @@
 # input cells, lets Excel recalculate, reads the three output cells, and snapshots the Bookings table.
 # Pictures of the sheet are exported as PNG. The workbook is closed WITHOUT saving.
 param(
-  [string]$Book = "C:\Users\ayanz\se-practice\week-12\lowcode\SmartCampus_A101.xlsx",
-  [string]$Shots = "C:\Users\ayanz\se-practice\week-12\evidence",
-  [string]$Log = "C:\Users\ayanz\se-practice\week-12\lowcode\test-run.txt"
+  [string]$Book = (Join-Path $PSScriptRoot "..\SmartCampus_A101.xlsx"),
+  [string]$Shots = (Join-Path $PSScriptRoot "..\..\evidence"),
+  [string]$Log = (Join-Path $PSScriptRoot "..\test-run.txt")
 )
 $ErrorActionPreference = 'Stop'
 $hashBefore = (Get-FileHash $Book -Algorithm SHA256).Hash
@@ -76,5 +76,6 @@ $out.Add("workbook SHA-256 before: $hashBefore")
 $out.Add("workbook SHA-256 after:  $hashAfter  (closed without saving)")
 $out | Set-Content $Log -Encoding utf8
 $out
+
 
 
