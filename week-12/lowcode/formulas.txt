@@ -1,0 +1,11 @@
+﻿# Formulas exported from SmartCampus_A101.xlsx (Excel Range.Formula, English function names).
+# In the Russian-locale Excel UI the same cells show ЕСЛИ/ИЛИ/ЕЧИСЛО and ';' separators.
+
+Checker!C10  =IF(C11="available","true","false")
+Checker!C11  =IF(OR(NOT(ISNUMBER(C5)),NOT(ISNUMBER(C15)),NOT(ISNUMBER(C17))),"invalid_time",IF(OR(C5<>INT(C5),C5<=0,C16>1440),"invalid_time",IF(C15<=C17,"past_time",IF(C5>120,"too_long",IF(C6="yes","room_blocked",IF(COUNTIF(Bookings!E2:E3,TRUE)>0,"overlap","available"))))))
+Checker!C12  =IF(C11="invalid_time","Enter a start time as HH:MM and a whole duration from 1 to 120 minutes that ends by 24:00.",IF(C11="past_time","Choose a start time later than now ("&RIGHT("0"&INT(C17/60),2)&":"&RIGHT("0"&MOD(C17,60),2)&").",IF(C11="too_long","A booking can last at most 120 minutes.",IF(C11="room_blocked","Room A-101 is blocked.",IF(C11="overlap","Overlaps the booking "&INDEX(Bookings!A2:A3,MATCH(TRUE,Bookings!E2:E3,0))&" "&RIGHT("0"&INT(ROUND(INDEX(Bookings!B2:B3,MATCH(TRUE,Bookings!E2:E3,0))*1440,0)/60),2)&":"&RIGHT("0"&MOD(ROUND(INDEX(Bookings!B2:B3,MATCH(TRUE,Bookings!E2:E3,0))*1440,0),60),2)&"-"&RIGHT("0"&INT(ROUND(INDEX(Bookings!C2:C3,MATCH(TRUE,Bookings!E2:E3,0))*1440,0)/60),2)&":"&RIGHT("0"&MOD(ROUND(INDEX(Bookings!C2:C3,MATCH(TRUE,Bookings!E2:E3,0))*1440,0),60),2)&".","Room A-101 is available "&RIGHT("0"&INT(C15/60),2)&":"&RIGHT("0"&MOD(C15,60),2)&"-"&RIGHT("0"&INT(C16/60),2)&":"&RIGHT("0"&MOD(C16,60),2)&".")))))
+Checker!C15  =IF(AND(ISNUMBER(C4),C4>=0,C4<1),ROUND(C4*1440,0),"")
+Checker!C16  =IF(AND(ISNUMBER(C15),ISNUMBER(C5)),C15+C5,"")
+Checker!C17  =IF(AND(ISNUMBER(C7),C7>=0,C7<1),ROUND(C7*1440,0),"")
+Bookings!E2  =AND(ISNUMBER(Checker!$C$16),Checker!$C$15<ROUND(C2*1440,0),Checker!$C$16>ROUND(B2*1440,0))
+Bookings!E3  =AND(ISNUMBER(Checker!$C$16),Checker!$C$15<ROUND(C3*1440,0),Checker!$C$16>ROUND(B3*1440,0))

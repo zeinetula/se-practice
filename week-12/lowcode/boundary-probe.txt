@@ -1,0 +1,12 @@
+Boundary probe on SmartCampus_A101.xlsx (claim check, report 9.3), Excel 16.0, workbook opened
+read-only and closed without saving. now = 09:00 unless stated. Also: Checker/Bookings ProtectContents = False.
+120min: true available | Room A-101 is available 11:30-13:30.
+end24:00: true available | Room A-101 is available 23:00-24:00.
+end24:01: false invalid_time | Enter a start time as HH:MM and a whole duration from 1 to 120 minutes that ends by 24:00.
+start=now: false past_time | Choose a start time later than now (09:00).
+touch-B1-before(now08): true available | Room A-101 is available 09:00-10:00.
+span-B1-B2: false overlap | Overlaps the booking B1 10:00-11:00.
+blocked+overlap: false room_blocked | Room A-101 is blocked.
+past+too_long: false past_time | Choose a start time later than now (09:00).
+blank-duration: false invalid_time | Enter a start time as HH:MM and a whole duration from 1 to 120 minutes that ends by 24:00.
+1min: true available | Room A-101 is available 11:30-11:31.
