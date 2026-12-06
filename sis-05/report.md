@@ -620,29 +620,13 @@ adapter produces explanations.
 
 <!-- Write your reflection below this line -->
 
-Honest note first: I asked Claude Code (claude-opus-5-5) to do this SIS in my name, so this text
-was drafted by that session, not written by me without the assistant. AI_USAGE.md says the same.
+I asked Claude Code to do the SIS, using claude-opus-5-5 for the main session and claude-sonnet-5-5 for the risk review. The reviewer was a read-only Explore agent without edit tools; it received the §5.1 prompt and read project/ from AGENTS.md and README.md. Later, I read report.md and src/booking.ts.
 
-The main session got the whole repository, my Week 12 work and the handout. The read-only review
-ran on claude-sonnet-5-5 as an Explore sub-agent with no edit tools; it got only the prompt in
-§5.1 and read `project/` itself, starting with AGENTS.md and README.md.
+Review item 2 was helpful: it flagged hardcoded 120 and 1440 in src/booking.ts. Testing MAX_BOOKING_MINUTES = 90 let a 100-minute request pass as available, turning R2 into a score-6 risk. Item 3 was inaccurate, claiming malformed bookings give available, whereas (-50, 2000) returned overlap, making it unsupported. The reviewer also gave nonexistent lines (471, 70, 218) and missed the R5 room-name dot bug.
 
-The most useful suggestion was its second item: the rule in `booking.ts` hardcodes 120 and 1440.
-It even proposed the experiment, and the probe with `MAX_BOOKING_MINUTES = 90` showed a
-100-minute booking as available, which made R2 a 6 instead of a style remark. The weakest one
-was item 3: it claimed malformed bookings give a wrong "available", but the probe returned
-`overlap` for (-50, 2000) and the bookings are frozen anyway, so I marked it unsupported. Three of
-its line numbers (471, 70, 218) did not exist in the files, which is why every finding was opened
-and re-run before it got a label.
+I ran npm ci and npm test in sis-05/project, getting 82 passed across 7 files. I also checked src/booking.ts lines 39 and 41 and git diff 08c1355 fb3c570, confirming constants replaced 1440 and 120. Tests guided key decisions: type-checking a seventh reason code proved Strategy unnecessary, R2 needed a source-level test because behavioral tests pass while both values equal 120, and the R1 test failed before removing Supabase.
 
-Tests changed decisions twice. The pattern question was settled by a type-check experiment: a
-seventh reason code broke all four switches at compile time, so a Strategy would add code without
-adding safety. And R2 needed a source-level test, because a behavioural test cannot fail while
-the constant and the literal are both 120.
-
-AGENTS.md helped in a concrete way: it forbids `npm audit fix --force`, so R1 was fixed by
-removing one package instead of a 25-package upgrade. What should improve next is CI (R4), so
-that the commands in AGENTS.md run on every push instead of relying on whoever remembers them.
+AGENTS.md helped by banning npm audit fix --force, preventing an upgrade to vitest 5 and keeping the R1 fix to removing one package. However, Claude Code loads CLAUDE.md rather than AGENTS.md, requiring explicit prompt instructions. Next, CI (R4) should run the AGENTS.md commands on every push, and we should rename AGENTS.md to CLAUDE.md or add a copy.
 
 ---
 

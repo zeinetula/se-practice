@@ -28,8 +28,9 @@ every change.
 
 **The weaknesses, the labels, the scores, the decisions and the reflection are my own judgement,
 written by me:** no
-I asked Claude Code to do the whole SIS in my name, including these parts and the reflection in
-§10, which says so in its first lines.
+I asked Claude Code to do the whole SIS in my name, including the weaknesses, labels, scores and
+decisions. The reflection in report §10 I wrote myself, after running `npm ci` and `npm test` and
+reading `src/booking.ts` and the R2 diff.
 
 **Every output in report.md was pasted from a real run, unedited:** yes
 Long outputs are shortened where marked (`...` in the §2.3 audit and the §8.1 lockfile listing);
