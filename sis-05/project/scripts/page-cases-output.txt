@@ -1,0 +1,17 @@
+page: http://localhost:5192/  run at 2026-12-06T13:33:54.467Z
+bookings before: B1 10:00-11:00, B2 14:00-15:00
+T1: start=11:30 durationMinutes=60 roomBlocked=no now=09:00 -> Available | isAvailable=true reasonCode=available message="Room A-101 is available 11:30-12:30."
+T2: start=10:30 durationMinutes=60 roomBlocked=no now=09:00 -> Unavailable | isAvailable=false reasonCode=overlap message="Overlaps the booking B1 10:00-11:00."
+T3: start=11:30 durationMinutes=60 roomBlocked=yes now=09:00 -> Unavailable | isAvailable=false reasonCode=room_blocked message="Room A-101 is blocked."
+T4: start=11:30 durationMinutes=0 roomBlocked=no now=09:00 -> Unavailable | isAvailable=false reasonCode=invalid_time message="Enter a duration from 1 to 120 minutes, as a whole number."
+T5: start=11:30 durationMinutes=121 roomBlocked=no now=09:00 -> Unavailable | isAvailable=false reasonCode=too_long message="A booking can last at most 120 minutes."
+T6: start=08:00 durationMinutes=30 roomBlocked=no now=09:00 -> Unavailable | isAvailable=false reasonCode=past_time message="Choose a start time later than now (09:00)."
+T7: start=13:00 durationMinutes=60 roomBlocked=no now=09:00 -> Available | isAvailable=true reasonCode=available message="Room A-101 is available 13:00-14:00."
+DAST-abc: start=11:30 durationMinutes=abc roomBlocked=no now=09:00 -> Unavailable | isAvailable=false reasonCode=invalid_time message="Enter a duration from 1 to 120 minutes, as a whole number."
+DAST-minus5: start=11:30 durationMinutes=-5 roomBlocked=no now=09:00 -> Unavailable | isAvailable=false reasonCode=invalid_time message="Enter a duration from 1 to 120 minutes, as a whole number."
+DAST-1.5: start=11:30 durationMinutes=1.5 roomBlocked=no now=09:00 -> Unavailable | isAvailable=false reasonCode=invalid_time message="Enter a duration from 1 to 120 minutes, as a whole number."
+DAST-xss: start=11:30 durationMinutes=<img src=x onerror=alert(1)> roomBlocked=no now=09:00 -> Unavailable | isAvailable=false reasonCode=invalid_time message="Enter a duration from 1 to 120 minutes, as a whole number."
+  img elements injected into the page: 0
+DAST-start-xss: start=<img src=x onerror=alert(1)> durationMinutes=60 roomBlocked=no now=09:00 -> Unavailable | isAvailable=false reasonCode=invalid_time message="Enter the start time as HH:MM, for example 11:30."
+T8: bookings after T1-T7 and the hostile inputs: B1 10:00-11:00, B2 14:00-15:00
+narrow 375px: horizontal overflow = false
