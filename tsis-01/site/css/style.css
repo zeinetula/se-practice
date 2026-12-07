@@ -798,6 +798,80 @@ img {
 
 /* ---------- Motion ---------- */
 
+/* Page transitions between pages of the site (View Transitions API).
+   Chrome, Edge and Safari 18+ animate; other browsers simply open the page as before.
+   The header stays still, the content fades out and the new page rises in. */
+@view-transition {
+  navigation: auto;
+}
+
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-old(root) {
+  animation: page-out 180ms var(--ease) both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 360ms var(--ease) both;
+}
+
+/* Language switch: the texts cross-fade in place (started from js/i18n.js). */
+html.lang-switch::view-transition-old(root) {
+  animation: fade-out 140ms var(--ease) both;
+}
+
+html.lang-switch::view-transition-new(root) {
+  animation: fade-in 220ms var(--ease) both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The phone menu drops in a few pixels from under the header. */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* The race bib is slapped onto the wall once, when the page opens. */
+@keyframes slap {
+  from {
+    opacity: 0;
+    transform: rotate(-9deg) scale(1.06);
+  }
+}
+
+.bib {
+  animation: slap 420ms 120ms var(--ease) both;
+}
+
 @keyframes rise {
   from {
     opacity: 0;
@@ -810,9 +884,16 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
   *,
   *::before,
-  *::after {
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation: none !important;
     transition: none !important;
   }
@@ -872,6 +953,7 @@ img {
 
   .js .site-nav.is-open {
     display: block;
+    animation: menu-in 200ms var(--ease) both;
   }
 
   /* Without JavaScript the menu stays open under the header and the button is hidden (review R4). */
@@ -939,5 +1021,50 @@ img {
 
   .site-footer nav {
     margin-left: 0;
+  }
+}
+
+/* Very narrow phones (under 380 px): the header row still has to fit logo, languages and menu. */
+@media (max-width: 380px) {
+  :root {
+    --gutter: 16px;
+  }
+
+  .site-header .wrap {
+    gap: 8px;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  .lang button {
+    min-width: 36px;
+    padding: 8px 4px;
+  }
+
+  .menu-btn {
+    padding: 10px 10px;
+  }
+}
+
+/* Plans path: on narrow phones the three stops stand in a column, so long words fit. */
+@media (max-width: 480px) {
+  .path {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .path::before {
+    left: 7px;
+    right: auto;
+    top: 8px;
+    bottom: 8px;
+    border-top: 0;
+    border-left: 2px dashed var(--line-strong);
+  }
+
+  .path li {
+    padding: 0 0 0 32px;
   }
 }

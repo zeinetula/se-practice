@@ -76,7 +76,7 @@
     document.dispatchEvent(new CustomEvent("i18n:ready", { detail: { lang: code } }));
   }
 
-  function load(code) {
+  function load(code, animate) {
     return fetch(new URL("i18n/" + code + ".json", ROOT))
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
@@ -85,7 +85,16 @@
       .then(function (data) {
         dict = data;
         writeStore(code);
-        fill(code);
+        // On a button press the texts cross-fade (View Transitions API, where the browser has it).
+        // The first fill on page load is not animated, and reduced motion turns it off too.
+        var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (animate && document.startViewTransition && !calm) {
+          document.documentElement.classList.add("lang-switch");
+          var vt = document.startViewTransition(function () { fill(code); });
+          vt.finished.finally(function () { document.documentElement.classList.remove("lang-switch"); });
+        } else {
+          fill(code);
+        }
       })
       .catch(function () {
         // Graceful failure: keep whatever text is on the page and say nothing alarming.
@@ -95,7 +104,7 @@
 
   document.addEventListener("click", function (e) {
     var btn = e.target.closest("[data-lang]");
-    if (btn) load(btn.getAttribute("data-lang"));
+    if (btn && btn.getAttribute("aria-pressed") !== "true") load(btn.getAttribute("data-lang"), true);
   });
 
   window.I18N = { t: t, load: load };
