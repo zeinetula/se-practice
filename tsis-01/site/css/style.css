@@ -547,6 +547,69 @@ img {
   width: 24px;
 }
 
+/* Hover (or tab/tap) an interest: its photo is taped up next to it */
+.interests li {
+  position: relative;
+  cursor: default;
+  outline-offset: 4px;
+  transition: color 0.2s ease;
+}
+
+.interests li:hover,
+.interests li:focus-visible {
+  color: var(--accent);
+}
+
+.interests .pop {
+  position: absolute;
+  z-index: 5;
+  left: calc(100% + 24px);
+  top: 50%;
+  width: 220px;
+  height: auto;
+  padding: 8px 8px 24px;
+  background: #f4f1ea;
+  border-radius: 2px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-50%) rotate(-4deg) scale(0.92);
+  transition: opacity 0.2s ease, transform 0.25s ease, visibility 0.2s;
+}
+
+.interests li:nth-child(even) .pop {
+  transform: translateY(-50%) rotate(3deg) scale(0.92);
+}
+
+.interests li:hover .pop,
+.interests li:focus .pop {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) rotate(-4deg) scale(1);
+}
+
+.interests li:nth-child(even):hover .pop,
+.interests li:nth-child(even):focus .pop {
+  transform: translateY(-50%) rotate(3deg) scale(1);
+}
+
+/* One column: the photo sits over the right end of the row instead */
+@media (max-width: 900px) {
+  .interests .pop {
+    left: auto;
+    right: 0;
+    width: 140px;
+    padding: 6px 6px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interests .pop {
+    transition: none;
+  }
+}
+
 .bib {
   position: relative;
   width: calc(100% - 16px);

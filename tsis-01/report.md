@@ -45,7 +45,7 @@ At least 8 functional requirements:
 | FR-02 | the home page shows my education: KBTU and my previous school, Dostyq |
 | FR-03 | the studies page lists the subjects I completed in years 1–2 (Principles of Programming, Linear Algebra, Calculus 1 and 2, Computer Networks, ICT, Statistics …), each with a one-line description and no grades |
 | FR-04 | the projects page describes my PyGame labs from Principles of Programming and my web project for registering for university events, with a link to my GitHub profile |
-| FR-05 | the life page shows my interests (cinema, gym, computer games, philosophy, guitar) and my sport: two Almaty half-marathons |
+| FR-05 | the life page shows my interests (cinema, gym, computer games, philosophy, music), each with my own photo that appears on hover or focus, and my sport: two Almaty half-marathons |
 | FR-06 | every page has a language switch (kk / ru / en) that keeps the visitor on the same page and remembers the choice for the next page |
 | FR-07 | the contact page has a form (name, e-mail, message) with validation messages in the current language, and a link to my GitHub |
 | FR-08 | a privacy page says what the site stores (the language choice in the browser, contact messages on the server) and what it does not publish |
@@ -145,6 +145,7 @@ language version exists (`n/a` for an image without text).
 | Contact form labels and validation messages | yes | yes | yes | written by me with the assistant; owner: me | my own text |
 | Privacy statement | yes | yes | yes | written by me with the assistant; owner: me | my own text |
 | My photograph on the home page (site/img/ayan.jpg, alt text in kk / ru / en) | yes | yes | yes | my own photo, sent by me on 2026-12-07; owner: me | my own photo, I agree to publish it; nobody else is in it |
+| Five interest photos on the life page (site/img/cinema.jpg, gym.jpg, games.jpg, philo.jpg, music.jpg; alt text in kk / ru / en) | yes | yes | yes | my own photos, sent by me on 2026-12-07; owner: me | my own photos, I agree to publish them; only I and my kitten are in them |
 | Icons and graphic shapes (inline SVG, CSS textures) | n/a | n/a | n/a | drawn in code for this site by the assistant; owner: me | no third-party licence needed |
 | Web fonts: Rubik and Rubik Spray Paint | n/a | n/a | n/a | Google Fonts; authors: Hubert and Fischer, NaN | SIL Open Font License 1.1 |
 | Link to github.com/Zeinetula | yes | yes | yes | GitHub; my own profile | a link only, nothing copied |
@@ -161,6 +162,7 @@ language version exists (`n/a` for an image without text).
 | Interests and hobbies | public | harmless and they describe me |
 | Two Almaty half-marathons | public | participation only; no finishing times, no photos of other runners |
 | GitHub username (Zeinetula) | public | the contact and projects link; it is meant to be public |
+| Interest photos (cinema, climbing gym, my desk, graffiti wall, piano) | public | my own photos; resized to 480 px and saved without EXIF; the desk photo shows only the monitor, keyboard and the kitten |
 | Photograph of me | public | my own photo, nobody else in it; cropped to 720×900 and saved without EXIF, so no GPS position or camera data is published |
 | Home address | omitted | nobody visiting a portfolio needs it, and it is a safety risk |
 | Student ID | omitted | a private identifier; the brief forbids it on the site and in the URL |
@@ -198,7 +200,7 @@ appears anywhere on the site. The GitHub profile is already public and is where 
 / (index.html)        Home: name tag, major and year, intro, education (KBTU, Dostyq), plans
 ├── studies.html      Studies: subjects completed in years 1–2, one line each, no grades
 ├── projects.html     Projects: PyGame labs, event registration web app, GitHub link
-├── life.html         Life: interests (cinema, gym, games, philosophy, guitar), half-marathons
+├── life.html         Life: interests (cinema, gym, games, philosophy, music; photo on hover), half-marathons
 ├── contact.html      Contact: form (name, e-mail, message) + GitHub
 │   └── contact.php   saves the message, redirects back with ?sent=1 or ?error=…
 ├── privacy.html      Privacy statement (linked from every footer)
