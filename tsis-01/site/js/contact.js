@@ -4,7 +4,8 @@
   "use strict";
   var form = document.getElementById("contact-form");
   if (!form) return;
-  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  // ASCII only, like PHP's FILTER_VALIDATE_EMAIL, so both sides agree (review R5).
+  var EMAIL = /^[A-Za-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/;
 
   function msg(key) {
     var fallback = document.querySelector('[data-err-default="' + key + '"]');

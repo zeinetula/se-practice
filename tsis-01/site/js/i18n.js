@@ -39,7 +39,7 @@
       var text = t(el.getAttribute("data-i18n"));
       if (text !== null) el.textContent = text;
     });
-    // data-i18n-attr="aria-label:nav.menu; placeholder:form.name"
+    // data-i18n-attr="aria-label:nav.label" (several pairs are separated by ";")
     document.querySelectorAll("[data-i18n-attr]").forEach(function (el) {
       el.getAttribute("data-i18n-attr").split(";").forEach(function (pair) {
         var parts = pair.split(":");

@@ -1,6 +1,7 @@
 /* Mobile menu (FR-09, AC-03): the button opens and closes the menu; Escape closes it. */
 (function () {
   "use strict";
+  document.documentElement.classList.add("js");  // CSS hides the phone menu only when this script runs
   var btn = document.querySelector(".menu-btn");
   var nav = document.getElementById("site-nav");
   if (!btn || !nav) return;

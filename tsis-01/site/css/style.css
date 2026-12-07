@@ -787,6 +787,10 @@ img {
   padding: 96px 0;
 }
 
+.nf-actions {
+  margin-top: 32px;
+}
+
 .nf .tag {
   font-size: clamp(96px, 20vw, 200px);
   margin-bottom: 16px;
@@ -851,8 +855,11 @@ img {
     display: inline-flex;
   }
 
-  .site-nav {
+  .js .site-nav {
     display: none;
+  }
+
+  .site-nav {
     position: absolute;
     top: 64px;
     left: 0;
@@ -863,8 +870,25 @@ img {
     padding: 8px var(--gutter) 16px;
   }
 
-  .site-nav.is-open {
+  .js .site-nav.is-open {
     display: block;
+  }
+
+  /* Without JavaScript the menu stays open under the header and the button is hidden (review R4). */
+  html:not(.js) .menu-btn {
+    display: none;
+  }
+
+  html:not(.js) .site-nav {
+    position: static;
+    border: 0;
+    padding: 0 0 8px;
+  }
+
+  html:not(.js) .site-header .wrap {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 12px;
   }
 
   .site-nav ul {
