@@ -30,7 +30,7 @@ form's browser-side checks still work, but sending shows the server's 404.
 
 ## Deploy (InfinityFree)
 
-1. Control panel → *Online File Manager* (or FTP to `ftpupload.net`).
+1. Easiest: from `tsis-01/` run `python deploy.py`; it asks for the FTP details (client area → account → *FTP Details*) and uploads everything below. Or by hand: control panel → *Online File Manager*.
 2. Upload everything in `site/` **except** `README.md` and `AGENTS.md` into `htdocs/`, keeping the folders.
    Make sure `.htaccess` and `data/.htaccess` are uploaded too (hidden files).
 3. Control panel → *SSL certificates* → issue the free certificate for the subdomain, wait until it is active.
