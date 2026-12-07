@@ -111,7 +111,7 @@ At least one criterion per story, in Given / When / Then:
 | Privacy page and 404 page | FR-08, FR-10, US-07 | must | 2 | done |
 | Accessibility pass: focus, contrast, alt texts | NFR-03, US-08 | should | 2 | done |
 | Street-style visual design (unslop pass) | NFR-02 | should | 2 | done |
-| My photo on the home page | FR-01 | could | 2 | waiting for the photo |
+| My photo on the home page | FR-01 | could | 2 | done |
 | Deploy to InfinityFree over HTTPS | NFR-05 | must | 2 | done |
 
 ### 2.5 Checkpoints
@@ -144,7 +144,7 @@ language version exists (`n/a` for an image without text).
 | Life page texts (interests, half-marathons) | yes | yes | yes | written by me; owner: me | my own text |
 | Contact form labels and validation messages | yes | yes | yes | written by me with the assistant; owner: me | my own text |
 | Privacy statement | yes | yes | yes | written by me with the assistant; owner: me | my own text |
-| My photograph (planned) | n/a | n/a | n/a | my own photo; owner: me | my own photo, I agree to publish it |
+| My photograph on the home page (site/img/ayan.jpg, alt text in kk / ru / en) | yes | yes | yes | my own photo, sent by me on 2026-12-07; owner: me | my own photo, I agree to publish it; nobody else is in it |
 | Icons and graphic shapes (inline SVG, CSS textures) | n/a | n/a | n/a | drawn in code for this site by the assistant; owner: me | no third-party licence needed |
 | Web fonts: Rubik and Rubik Spray Paint | n/a | n/a | n/a | Google Fonts; authors: Hubert and Fischer, NaN | SIL Open Font License 1.1 |
 | Link to github.com/Zeinetula | yes | yes | yes | GitHub; my own profile | a link only, nothing copied |
@@ -161,7 +161,7 @@ language version exists (`n/a` for an image without text).
 | Interests and hobbies | public | harmless and they describe me |
 | Two Almaty half-marathons | public | participation only; no finishing times, no photos of other runners |
 | GitHub username (Zeinetula) | public | the contact and projects link; it is meant to be public |
-| Photograph of me | public | only my own photo, and only if I send it; nobody else is in it |
+| Photograph of me | public | my own photo, nobody else in it; cropped to 720×900 and saved without EXIF, so no GPS position or camera data is published |
 | Home address | omitted | nobody visiting a portfolio needs it, and it is a safety risk |
 | Student ID | omitted | a private identifier; the brief forbids it on the site and in the URL |
 | Phone number | omitted | the form replaces it; a phone number on a public page attracts spam calls |
@@ -486,7 +486,7 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 | Release tag | tsis-01-release (TO DO: create and push) |
 | Launch date | 2026-12-07 |
 | Hosting limitations | free subdomain only, with the host's shared certificate; the host strips the HSTS header; first visits pass InfinityFree's anti-bot check, which adds ?i=1 to the address; a new domain can take up to 72 hours to reach every DNS resolver; mail() not used, messages are read in the file manager |
-| Known limitations | without JavaScript only English is shown; page transitions animate only in Chromium browsers and Safari 18+; no photo yet; Firefox and a real phone not tested yet (T-18) |
+| Known limitations | without JavaScript only English is shown; page transitions animate only in Chromium browsers and Safari 18+; Firefox and a real phone not tested yet (T-18) |
 
 ### 9.2 Checks on the deployed site
 
