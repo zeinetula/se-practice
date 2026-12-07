@@ -1,0 +1,40 @@
+@startuml component
+' Structure: the files of the site and how they depend on each other
+package "InfinityFree htdocs (HTTPS)" {
+  [index.html] as HOME
+  [studies.html] as ST
+  [projects.html] as PR
+  [life.html] as LI
+  [contact.html] as CO
+  [privacy.html] as PV
+  [404.html] as NF
+  [css/style.css] as CSS
+  [js/i18n.js] as I18N
+  [js/contact.js] as CJS
+  package "i18n" {
+    [kk.json] as KK
+    [ru.json] as RU
+    [en.json] as EN
+  }
+  [contact.php] as PHP
+  package "data (denied by .htaccess)" {
+    [messages.log] as LOG
+  }
+  [.htaccess] as HT
+}
+HOME --> CSS
+HOME --> I18N
+ST --> I18N
+PR --> I18N
+LI --> I18N
+CO --> I18N
+PV --> I18N
+NF --> I18N
+CO --> CJS : client validation
+I18N --> KK
+I18N --> RU
+I18N --> EN
+CO --> PHP : POST name, email, message
+PHP --> LOG : append one JSON line
+HT --> NF : ErrorDocument 404
+@enduml

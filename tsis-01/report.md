@@ -195,29 +195,37 @@ appears anywhere on the site. The GitHub profile is already public and is where 
 ### 4.1 Sitemap and wireframes
 
 ```text
-(paste here)
+/ (index.html)        Home: name tag, major and year, intro, education (KBTU, Dostyq), plans
+├── studies.html      Studies: subjects completed in years 1–2, one line each, no grades
+├── projects.html     Projects: PyGame labs, event registration web app, GitHub link
+├── life.html         Life: interests (cinema, gym, games, philosophy, guitar), half-marathons
+├── contact.html      Contact: form (name, e-mail, message) + GitHub
+│   └── contact.php   saves the message, redirects back with ?sent=1 or ?error=…
+├── privacy.html      Privacy statement (linked from every footer)
+└── 404.html          Not found, with a link home
+Every page: header (name, menu, ҚАЗ | РУС | ENG), footer (GitHub, privacy)
 ```
 
 | Wireframe | File in `design/` |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop | design/wireframe-desktop.svg |
+| Mobile | design/wireframe-mobile.svg |
 
 ### 4.2 Diagrams
 
 | Diagram | Kind | File in `design/` |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Behaviour | use-case or sequence | design/use-case.puml (use case), design/sequence-language-switch.puml (sequence) |
+| Structure | component or class | design/component.puml (component) |
 
 ### 4.3 Architecture
 
 | | |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | seven static HTML pages that share one header, one footer, css/style.css and js/i18n.js; the contact page adds js/contact.js and posts to contact.php |
+| Navigation | the same menu in every header (Home, Studies, Projects, Life, Contact), the current page marked with aria-current; under 760 px the menu folds behind a menu button; the footer links to GitHub and Privacy |
+| Language switching | every visible text has a data-i18n key; js/i18n.js loads i18n/<lang>.json and fills the keys, sets html lang, the title and the meta description; the choice is saved in localStorage and in ?lang= so the page stays the same and links keep the language; English text is in the HTML as the no-JS fallback |
+| Storage | no database: texts in three JSON files; the language code in localStorage; contact messages appended as JSON lines to data/messages.log, which .htaccess denies to the web |
 
 ### 4.4 Design decisions
 
@@ -225,8 +233,9 @@ At least two.
 
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | one set of HTML pages, texts in kk.json, ru.json and en.json filled in by JavaScript | three copies of every page (/kk/, /ru/, /en/) | one place per text and per layout change (NFR-07), but search engines and visitors without JavaScript see only English; I accept that for a portfolio |
+| 2 | the contact form saves messages to a file with PHP | PHP mail(), or a third-party form service such as Formspree | InfinityFree's free plan blocks mail() and a form service is one more account that holds visitors' data; a file keeps the data on my host, but I have to open the file manager to read messages |
+| 3 | web fonts from Google Fonts (Rubik, Rubik Spray Paint) | system fonts only | the spray-paint tag carries the street style and both fonts have Cyrillic and Kazakh letters, but each visit sends a request to Google; said on the privacy page, with system fonts as the fallback |
 
 ### 4.5 Reused components
 
@@ -235,7 +244,9 @@ is none.
 
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| | | |
+| Rubik (Google Fonts) | all interface text, css/style.css | SIL Open Font License 1.1 |
+| Rubik Spray Paint (Google Fonts) | the name tag in the hero and the 404 page | SIL Open Font License 1.1 |
+| unslop skill (design guidance only, no code copied) | the visual pass over the site, §8 | CC BY 4.0, Damir Sokolovsky |
 
 ---
 
