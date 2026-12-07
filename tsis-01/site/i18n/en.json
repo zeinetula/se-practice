@@ -118,5 +118,8 @@
 
   "nf.title": "Page not found",
   "nf.text": "There is no page at this address. It may have moved.",
-  "nf.home": "Back to the home page"
+  "nf.home": "Back to the home page",
+  "home.edu.kbtu.meta": "University · Almaty",
+  "home.edu.school.meta": "School",
+  "footer.label": "Footer links"
 }
