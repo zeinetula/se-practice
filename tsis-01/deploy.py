@@ -20,13 +20,24 @@ SKIP_PATHS = {"data/messages.log", "data/rate.json"}
 REMOTE_ROOT = "htdocs"
 
 
+class WrongLogin(Exception):
+    pass
+
+
 def connect(host, user, password):
+    """Log in with TLS; fall back to plain FTP only if TLS itself fails, never on a wrong password."""
     try:
         ftp = ftplib.FTP_TLS(host, timeout=30)
         ftp.login(user, password)
         ftp.prot_p()
         print("Connected with TLS.")
-    except (ftplib.error_perm, OSError, EOFError) as e:
+    except ftplib.error_perm as e:
+        if str(e).startswith("530"):
+            raise WrongLogin(str(e))
+        print("TLS refused (%s), using plain FTP." % e)
+        ftp = ftplib.FTP(host, timeout=30)
+        ftp.login(user, password)
+    except (OSError, EOFError) as e:
         print("TLS not available (%s), using plain FTP." % e)
         ftp = ftplib.FTP(host, timeout=30)
         ftp.login(user, password)
@@ -44,10 +55,22 @@ def ensure_dir(ftp, path):
 def main():
     host = input("FTP host [ftpupload.net]: ").strip() or "ftpupload.net"
     user = input("FTP user (if0_...): ").strip()
-    password = getpass.getpass("FTP password (hidden): ")
-    if not user or not password:
-        sys.exit("User and password are needed.")
-    ftp = connect(host, user, password)
+    if not user:
+        sys.exit("The FTP user is needed.")
+    ftp = None
+    for attempt in range(3):
+        # Pasting into a hidden prompt: right-click or Ctrl+Shift+V; nothing is shown, that is normal.
+        password = getpass.getpass("FTP password (hidden, paste with right-click): ").strip()
+        if not password:
+            print("Empty password: the paste did not arrive. Try right-click to paste.")
+            continue
+        try:
+            ftp = connect(host, user, password)
+            break
+        except WrongLogin:
+            print("Wrong user or password (530). Copy it again from FTP Details (eye icon).")
+    if ftp is None:
+        sys.exit("Could not log in after 3 tries.")
     count = 0
     for here, dirs, files in os.walk(SITE):
         dirs[:] = [d for d in dirs if not d.startswith(".git")]
