@@ -6,10 +6,10 @@ including anything an AI tool produced. Every claim on your website is yours.
 
 | Tool / platform | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| | | first version (Task 4) | |
-| | | agentic review (Task 7) | |
-| | | translations (Task 5), if any | |
-| | | | |
+| Claude Code (Claude desktop app) | claude-opus-5-5; plan: TO CONFIRM | first version (Task 4) | site/ (all files, 776c8c3), design/, drafts of report.md §1–§8 |
+| Claude Code subagent (general-purpose) | claude-opus-5-5 | agentic review (Task 7) | none (read-only); its findings were applied in 3d26a8c |
+| Claude Code (Claude desktop app) | claude-opus-5-5 | translations (Task 5), if any | site/i18n/kk.json, ru.json (drafts, to be reviewed by me) |
+| unslop skill (design guidance, CC BY 4.0) | used inside Claude Code | the visual direction of the site | site/css/style.css |
 
 **I used only free plans and free tokens; I bought no subscription, host or domain:** yes / no
 

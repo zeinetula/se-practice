@@ -85,7 +85,7 @@ At least one criterion per story, in Given / When / Then:
 | ID | Story | Given | When | Then |
 | --- | --- | --- | --- | --- |
 | AC-01 | US-01 | a visitor opens the home page on a 1440 px screen | the page has loaded | my name, "Information Systems, 3rd year, KBTU" and the introduction are visible without scrolling |
-| AC-02 | US-02 | a visitor is on the projects page in English | they press ҚАЗ | the projects page is shown in Kazakh, the address still points to projects.html, `<html lang>` is `kk`, and the next page they open is in Kazakh too |
+| AC-02 | US-02 | a visitor is on the projects page in English | they press Қаз | the projects page is shown in Kazakh, the address still points to projects.html, `<html lang>` is `kk`, and the next page they open is in Kazakh too |
 | AC-03 | US-03 | a visitor opens any page at 360 px wide | they open the menu button and scroll the page | all menu items are reachable and nothing is wider than the screen |
 | AC-04 | US-04 | a visitor opens the studies page | they read the list | at least six completed subjects are listed, each with a description, no grade is shown, and the home page states the plan: master's, then doctorate |
 | AC-05 | US-05 | a visitor opens the projects page | they press the GitHub link | github.com/Zeinetula opens in a new tab |
@@ -100,17 +100,17 @@ At least one criterion per story, in Given / When / Then:
 
 | Item | Stories / requirements | Priority | Iteration | Status |
 | --- | --- | --- | --- | --- |
-| Page skeleton, shared header, menu and footer | FR-09, NFR-07 | must | 1 | planned |
-| i18n: kk / ru / en JSON files and the switch that keeps the page | FR-06, US-02, NFR-07 | must | 1 | planned |
-| Home page: introduction, education, plans | FR-01, FR-02, US-01 | must | 1 | planned |
-| Studies page | FR-03, US-04 | must | 1 | planned |
-| Projects page with GitHub link | FR-04, US-05 | must | 1 | planned |
-| Life page: interests and half-marathons | FR-05 | should | 1 | planned |
-| Responsive layout and mobile menu | NFR-01, US-03 | must | 1 | planned |
-| Contact form: client and server validation, saved messages | FR-07, US-06, NFR-05 | must | 2 | planned |
-| Privacy page and 404 page | FR-08, FR-10, US-07 | must | 2 | planned |
-| Accessibility pass: focus, contrast, alt texts | NFR-03, US-08 | should | 2 | planned |
-| Street-style visual design (unslop pass) | NFR-02 | should | 2 | planned |
+| Page skeleton, shared header, menu and footer | FR-09, NFR-07 | must | 1 | done |
+| i18n: kk / ru / en JSON files and the switch that keeps the page | FR-06, US-02, NFR-07 | must | 1 | done |
+| Home page: introduction, education, plans | FR-01, FR-02, US-01 | must | 1 | done |
+| Studies page | FR-03, US-04 | must | 1 | done |
+| Projects page with GitHub link | FR-04, US-05 | must | 1 | done |
+| Life page: interests and half-marathons | FR-05 | should | 1 | done |
+| Responsive layout and mobile menu | NFR-01, US-03 | must | 1 | done |
+| Contact form: client and server validation, saved messages | FR-07, US-06, NFR-05 | must | 2 | done |
+| Privacy page and 404 page | FR-08, FR-10, US-07 | must | 2 | done |
+| Accessibility pass: focus, contrast, alt texts | NFR-03, US-08 | should | 2 | done |
+| Street-style visual design (unslop pass) | NFR-02 | should | 2 | done |
 | My photo on the home page | FR-01 | could | 2 | waiting for the photo |
 | Deploy to InfinityFree over HTTPS | NFR-05 | must | 2 | to do |
 
@@ -121,11 +121,11 @@ is optional: a question you asked me, and the answer, if any.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | | | | |
-| CP2 Design | | | | |
-| CP3 Prototype | | | | |
-| CP4 Quality | | | | |
-| CP5 Launch | | | | |
+| CP1 Requirements | 2026-12-07 | 33402d7 | none | first version of §2 and §3: baseline, 10 FR, 7 NFR, 8 stories, 9 criteria, backlog in two iterations, content inventory, privacy decisions, five risks, contact |
+| CP2 Design | 2026-12-07 | 78dac27 | none | §4 and design/: sitemap, desktop and mobile wireframes (SVG), use-case, sequence and component diagrams in PlantUML, architecture, three decisions, reused parts |
+| CP3 Prototype | 2026-12-07 | 776c8c3 | none | first AI output in site/, unchanged; then c7c156b fixed the overflow T-05 found at 360 px and translated the last English labels, 3f6a33e added a favicon |
+| CP4 Quality | 2026-12-07 | 3d26a8c | none | §5–§8: clean-up, translations table, 17 executed tests, the agentic review and its ten findings applied or rejected (R1–R10) |
+| CP5 Launch | TO DO | TO DO | | TO DO: deployment on InfinityFree, deployed checks, screenshots, reflection |
 
 ---
 
@@ -254,12 +254,29 @@ is none.
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** (the commit hash)
+**First usable output, committed unchanged:** 776c8c3
 
-The exact initial prompt:
+The exact initial prompt. These are my two messages to Claude Code, as I typed them. The assistant
+also had report.md §2–§4 and design/ in the repository when it generated the site. Between the two
+messages the assistant asked me 13 questions (ai-evidence.md, exchange 1):
 
 ```text
-(paste here)
+сделай тсис1 и использую скилл unslop
+в тсис нужно много всего про меня если надо что то узнать спрашивай
+
+1 Специальность Information Systems, 3 курс
+2. школа Dostyq
+3. интересы и хобби: кино спортзал компьютерные игры философия игра на гитаре
+4. участвовал в двух полумарафонах алматы
+5. все предметы 1-2 курса  принципы программирвания, линейная алгебра , калкулус 1-2, компьютерные сети, икт, статистика и тд
+6. лабораторные работы по принципам программирвания PyGame, проект по веб разработке для регистрации на мероприятия университета
+7. марафон
+8. двигаться по академической линии магистратура и докторантура
+9.github Zeinetula
+10.фото потом скину
+11.адрес проживания 
+12.домен потом сделаю
+13. street style на что то в стиле хип хоп граффити скейтборд и подобная фигня
 ```
 
 ### 5.2 Clean-up of the generated code
@@ -269,11 +286,11 @@ looked.
 
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | |
-| Placeholder text | |
-| Fabricated claims | |
-| Exposed secrets | |
-| Unnecessary packages | |
+| Unused code | a script listed every CSS class and searched the HTML and JS for it: only form-status--ok / --bad looked unused, and they are built in js/contact.js, so they stay. Removed: the screen-reader text used the honeypot class .hp, so I added a proper .sr-only; a comment in js/i18n.js showed a placeholder: attribute the site never uses, rewritten |
+| Placeholder text | grep for lorem, ipsum, John Doe, TODO, placeholder, xxx in site/: none found. The commented photo slot in index.html stays on purpose until I add my photo |
+| Fabricated claims | read every sentence of en.json against my answers: nothing invented. The assistant kept the half-marathons as participation with no times, gave the project with no tech stack because I gave none, and listed only the subjects I named plus "and the other required subjects" |
+| Exposed secrets | grep for password, secret, api key, token, ftp in site/: none found; data/messages.log is in site/.gitignore so messages are never committed |
+| Unnecessary packages | none: no package.json, no composer.json, no node_modules; the only external parts are two Google Fonts |
 
 ---
 
@@ -286,23 +303,28 @@ first four each at least once. Use the columns of your three languages.
 
 | Element | Kind | Kazakh | Russian | English |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| Menu item: home | navigation | Басты бет | Главная | Home |
+| Menu item: interests | navigation | Қызығушылықтар | Увлечения | Interests |
+| Menu button (phone) | button | Мәзір | Меню | Menu |
+| Send button | button | Хабарлама жіберу | Отправить сообщение | Send message |
+| Empty name | validation | Атыңызды жазыңыз | Введите имя | Enter your name |
+| Bad e-mail | validation | name@example.com сияқты поштаны жазыңыз | Введите e-mail вида name@example.com | Enter an e-mail like name@example.com |
+| Message too short | validation | Кемінде 10 таңба жазыңыз | Напишите не меньше 10 символов | Write at least 10 characters |
+| Home page title | metadata | Ayan Zeinetula — ҚБТУ «Ақпараттық жүйелер» студенті | Ayan Zeinetula — студент «Информационных систем» КБТУ | Ayan Zeinetula — Information Systems student at KBTU |
+| Contact page description | metadata | Ayan Zeinetula-ға форма арқылы жазыңыз немесе оны GitHub-тан табыңыз. | Напишите Ayan Zeinetula через форму или на GitHub. | Send Ayan Zeinetula a message through the form or on GitHub. |
+| Major and year | content | Ақпараттық жүйелер · 3-курс · ҚБТУ | Информационные системы · 3 курс · КБТУ | Information Systems · 3rd year · KBTU |
+| Plans | content | алдымен магистратура, содан кейін докторантура | сначала магистратура, потом докторантура | a master's degree first, then a doctorate |
+| Form sent | content | Рақмет, хабарламаңыз сақталды. Поштаңызға жауап беремін. | Спасибо, сообщение сохранено. Отвечу на ваш e-mail. | Thank you, your message is saved. I will reply by e-mail. |
+| 404 page | content | Бет табылмады | Страница не найдена | Page not found |
 
 ### 6.2 Review and encoding
 
 | | |
 | --- | --- |
-| How I reviewed the translations (and which tools assisted) | |
-| How the switch keeps the visitor on the same page | |
-| `lang` attribute per language | |
-| UTF-8 and Kazakh letters checked on the deployed site | |
+| How I reviewed the translations (and which tools assisted) | the assistant (Claude Code) drafted all three JSON files; I read ru.json and kk.json line by line against en.json and corrected them: TO DO BY ME, list the corrections here. A script checks that the three files have the same 115 keys and that every data-i18n key used in the HTML exists |
+| How the switch keeps the visitor on the same page | js/i18n.js never navigates: it replaces the texts in place and only changes ?lang= with history.replaceState; it also adds ?lang= to every internal link, so the next page opens in the same language; the choice is also kept in localStorage |
+| `lang` attribute per language | the HTML starts as lang="en" (the English fallback text); js/i18n.js sets document.documentElement.lang to kk, ru or en after it loads the texts; each language button has its own lang attribute so screen readers pronounce Қаз and Рус correctly |
+| UTF-8 and Kazakh letters checked on the deployed site | every page has <meta charset="utf-8">, .htaccess sends UTF-8 for HTML, JSON, CSS and JS; locally the letters ә ғ қ ң ө ұ ү і render in both fonts (checked in "Қызығушылықтар", "Ақпараттық", "Байланыс"); the deployed check: TO DO after upload |
 
 ---
 
@@ -314,12 +336,15 @@ Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
 
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | | | |
-| AC-02 | | | |
-| AC-03 | | | |
-| AC-04 | | | |
-| AC-05 | | | |
-| AC-06 | | | |
+| AC-01 | FR-01, NFR-01 | T-02 | PASS |
+| AC-02 | FR-06, NFR-07 | T-03, T-04 | PASS |
+| AC-03 | FR-09, NFR-01 | T-06, T-07 | PASS |
+| AC-04 | FR-03, FR-01 | T-16 | PASS |
+| AC-05 | FR-04 | T-08 | PASS |
+| AC-06 | FR-07, NFR-05 | T-09, T-10, T-11 (saving on the server: T-19) | PASS |
+| AC-07 | FR-08 | T-17 | PASS |
+| AC-08 | NFR-03 | T-12, T-13 | PASS |
+| AC-09 | FR-10 | T-19 | not run yet |
 
 ### 7.2 Executed tests
 
@@ -329,18 +354,25 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | | | | | | |
-| T-02 | | | | | | |
-| T-03 | | | | | | |
-| T-04 | | | | | | |
-| T-05 | | | | | | |
-| T-06 | | | | | | |
-| T-07 | | | | | | |
-| T-08 | | | | | | |
-| T-09 | | | | | | |
-| T-10 | | | | | | |
-| T-11 | | | | | | |
-| T-12 | | | | | | |
+| T-01 | navigation | on each of the 7 pages, read the five menu links and open each one | each link opens its page; the current page has aria-current="page" and the orange underline | all 5 links open the right page from every page; the current item is underlined | PASS | local: python -m http.server, Claude desktop built-in browser (Chromium), 2026-12-07 |
+| T-02 | responsive layout | open index.html at 1440×900 (AC-01) | name, "Information Systems · 3rd year · KBTU" and the intro visible without scrolling | all three visible in the first screen, the buttons too | PASS | local: python -m http.server, Claude desktop built-in browser (Chromium), 2026-12-07 |
+| T-03 | language switching | on contact.html in Russian press Қаз (AC-02) | same page in Kazakh, lang=kk, links and storage carry kk | address contact.html?lang=kk, html lang=kk, title "Байланыс — Ayan Zeinetula", all menu links end in ?lang=kk, localStorage lang=kk | PASS | local: python -m http.server, Claude desktop built-in browser (Chromium), 2026-12-07 |
+| T-04 | language switching | script opens all 7 pages in kk, ru and en (21 loads) and reads html lang and the title | lang and title match the language every time | 21 of 21 correct, e.g. life kk: "Қызығушылықтар — Ayan Zeinetula" | PASS | local: python -m http.server, Claude desktop built-in browser (Chromium), 2026-12-07 |
+| T-05 | responsive layout | script opens all 21 page and language pairs at 360 px and compares scrollWidth with clientWidth | no page wider than the screen | life.html is 13 px too wide in every language: the spray-paint h1 "Қызығушылықтар" and the tilted race bib; defect fixed in c7c156b | FAIL | local: python -m http.server, Claude desktop built-in browser (Chromium), 2026-12-07 |
+| T-06 | responsive layout | repeat T-05 after c7c156b | no page wider than the screen | 0 px overflow on all 21 pairs | PASS | local: python -m http.server, Claude desktop built-in browser (Chromium), 2026-12-07 |
+| T-07 | responsive layout | at 360 px press the menu button (AC-03) | the menu opens with all five items inside the screen | aria-expanded=true, five items from 72 to 262 px down, right edge at 340 px of 360 | PASS | local: python -m http.server, Claude desktop built-in browser (Chromium), 2026-12-07 |
+| T-08 | links | link checker script over all 7 pages, plus the GitHub link attributes (AC-05) | every internal link and file answers 200; GitHub opens in a new tab | 14 internal paths all 200; both GitHub links target=_blank rel=noopener | PASS | local: python -m http.server, Claude desktop built-in browser (Chromium), 2026-12-07 |
+| T-09 | forms | contact in Russian: empty name, e-mail "abc", empty message, press Send (AC-06) | form not sent, an error in Russian under each bad field, focus on the first | "Введите имя", "Введите e-mail вида name@example.com", "Напишите не меньше 10 символов"; nothing sent; focus on the name | PASS | local: python -m http.server, Claude desktop built-in browser (Chromium), 2026-12-07 |
+| T-10 | forms | with the errors of T-09 still shown, press Қаз | the errors change to Kazakh; the hidden lang field becomes kk | "Атыңызды жазыңыз", "name@example.com сияқты поштаны жазыңыз", "Кемінде 10 таңба жазыңыз"; lang=kk | PASS | local: python -m http.server, Claude desktop built-in browser (Chromium), 2026-12-07 |
+| T-11 | forms | after review R5, type имя@пример.рф and press Send; then correct it to test@example.com | the browser refuses the Cyrillic address like the server does, and the error goes away once it is fixed | error shown in Russian; after typing the ASCII address the error is hidden | PASS | local: python -m http.server, Claude desktop built-in browser (Chromium), 2026-12-07 |
+| T-12 | accessibility | on contact.html press Tab from the top of the page (AC-08) | skip link first, then menu, language buttons, form fields, buttons, footer; focus always visible | order: skip link, logo, 5 menu items, Қаз, Рус, Eng, name, e-mail, message, Send, privacy, GitHub, footer links; orange outline 1.6 px on each | PASS | local: python -m http.server, Claude desktop built-in browser (Chromium), 2026-12-07 |
+| T-13 | accessibility | compute the contrast of every text and background pair in style.css | all at least 4.5:1 | lowest 5.0:1 (muted text on a card); body text 15.1:1; button text on orange 6.4:1; tape text 12.9:1 | PASS | local: python -m http.server, Claude desktop built-in browser (Chromium), 2026-12-07 |
+| T-14 | error handling | ask js/i18n.js to load a language file that does not exist (I18N.load('xx')) | no crash; the page keeps its text | fetch answers 404, the page keeps the English text, html gets the class i18n-failed, no script error | PASS | local: python -m http.server, Claude desktop built-in browser (Chromium), 2026-12-07 |
+| T-15 | error handling | open contact.html?status=sent&lang=ru, as contact.php redirects after saving | the confirmation in Russian | "Спасибо, сообщение сохранено. Отвечу на ваш e-mail." shown in the status box | PASS | local: python -m http.server, Claude desktop built-in browser (Chromium), 2026-12-07 |
+| T-16 | navigation | open studies.html and index.html in Kazakh (AC-04) | 7 subjects with descriptions, no grades; the plans on the home page | 7 subjects with one-line descriptions, no grade anywhere; home shows Бакалавриат → Магистратура → Докторантура | PASS | local: python -m http.server, Claude desktop built-in browser (Chromium), 2026-12-07 |
+| T-17 | navigation | press the privacy link in the footer of projects.html in Kazakh (AC-07) | the privacy page opens in Kazakh | privacy.html?lang=kk, title "Құпиялылық — Ayan Zeinetula" | PASS | local: python -m http.server, Claude desktop built-in browser (Chromium), 2026-12-07 |
+| T-18 | browser compatibility | TO DO BY ME: open the site in Firefox and in the phone's own browser | same layout and switch | not run yet | not run | TO DO |
+| T-19 | deployed-site | TO DO after upload: send a real message on the public URL, open /data/messages.log, open /abc (AC-09), check the padlock | saved, 403, our 404 page, HTTPS | not run yet | not run | TO DO |
 
 ### 7.3 Automated checks
 
@@ -348,10 +380,27 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| | | |
+| tests/check_tsis.py (course checker) | site/: entry page, clean, no ID or phone, AGENTS.md, three languages, UTF-8, titles, alt | W1–W6 PASS |
+| key diff script (Python) | that kk.json, ru.json and en.json have the same keys and every data-i18n key in the HTML exists | same 115 keys, none missing |
+| link checker script (JavaScript in the browser) | every href and src on all 7 pages | 14 internal paths, all 200; 4 external (Google Fonts, GitHub) |
+| overflow scan (JavaScript, T-05/T-06) | scrollWidth against clientWidth on 21 page and language pairs at 360 px | first run 13 px on life.html, after c7c156b 0 everywhere |
+| Lighthouse (Chrome DevTools) | performance, accessibility, best practices on the deployed site | TO DO BY ME after upload: paste the four scores below |
 
 ```text
-(paste here)
+$ python tests/check_tsis.py      (at 3d26a8c, W lines)
+PASS   W1   site/: an entry page and a README                     site/index.html, site/README.md
+PASS   W2   site/ is clean: no .env, node_modules, nested .git…   clean, 0.1 MB
+PASS   W3   no student ID or phone number in site/ or in the URL  no student ID or phone number found
+PASS   W4   site/: AGENTS.md or an equivalent                     site/AGENTS.md covers scope, commands, conventions, acceptance criteria
+PASS   W5   site/: English and two more languages declared        languages: en, kk, ru
+PASS   W6   site/: UTF-8, a page title, an alt text on every image  UTF-8, a title, every image with alt
+
+key diff:      same keys: True 115      missing in json: []
+link checker:  /contact.html 200, /css/style.css 200, /favicon.svg 200, /i18n/en.json 200, /i18n/kk.json 200,
+               /i18n/ru.json 200, /index.html 200, /js/contact.js 200, /js/i18n.js 200, /js/menu.js 200,
+               /life.html 200, /privacy.html 200, /projects.html 200, /studies.html 200
+overflow scan (360 px, before c7c156b): life-en 13, life-kk 13, life-ru 13, every other pair 0
+overflow scan (360 px, after c7c156b):  all 21 pairs 0
 ```
 
 ### 7.4 Manual user test
@@ -366,12 +415,12 @@ With at least one other person. Their role, not their name.
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | | |
-| Input validation | | |
-| Secret handling | | |
-| Authentication (`none`, or the threat model) | | |
-| Graceful failure | | |
-| Backup of source files | | |
+| HTTPS | configured, to be confirmed on the host | .htaccess redirects every http request to https (also behind InfinityFree's proxy, X-Forwarded-Proto) and sends HSTS for one year (review R3); TO DO: padlock check on the public URL, T-19 |
+| Input validation | done on both sides | js/contact.js checks name, e-mail and length (T-09–T-11); contact.php checks them again with the same e-mail rule, length limits 100 / 254 / 2000, a honeypot, a 3-second timer, 5 messages per visitor per hour and a 1 MB cap on the log (R1, R2); nothing typed is printed back into a page; CSP allows only our own scripts |
+| Secret handling | no secrets exist | the site needs no keys; grep for password, secret, token, api key, ftp in site/ found nothing; checker W2 PASS; data/messages.log and data/rate.json are in site/.gitignore; InfinityFree and GitHub passwords are only in my password manager |
+| Authentication (`none`, or the threat model) | none | there is no login and nothing private on the site; messages are read only in the InfinityFree file manager, behind my account login |
+| Graceful failure | done | a missing language file leaves the English text (T-14); without JavaScript the menu stays open and the form still posts (R1, R4); a failed save shows status.error in the visitor's language (T-15); an unknown address shows 404.html; no images can break (there are none yet) |
+| Backup of source files | done | the whole source is in Git on the tsis-01 branch and pushed to GitHub; InfinityFree only holds a copy |
 
 ---
 
@@ -383,10 +432,10 @@ What the assistant received, instead of a vague prompt.
 
 | Context | How I gave it |
 | --- | --- |
-| Requirements | |
-| Repository map | |
-| Constraints | |
-| Relevant files | |
+| Requirements | report.md §2 was in the repository and the review prompt points to §2.2 and §2.3 by section; the first prompt was my 13 answers, and the assistant read §2–§4 before writing code |
+| Repository map | the review prompt lists every file in site/ with one line on what it does |
+| Constraints | named in the prompt: InfinityFree free plan (Apache + PHP, mail() off, no Node), no frameworks, no build step, no personal data beyond §3.2 |
+| Relevant files | site/AGENTS.md holds scope, commands, conventions and the acceptance criteria for any assistant; design/component.puml shows how the files depend on each other |
 
 ### 8.2 The agentic review
 
@@ -394,7 +443,15 @@ The prompt you sent the reviewing agent, exactly. It reviews the code against yo
 security, accessibility and maintainability.
 
 ```text
-(paste here)
+You are reviewing a small static personal website before it is deployed. Do not edit any file; only read and report.
+
+Repository map: C:\Users\ayanz\se-practice\tsis-01\site\ contains index.html, studies.html, projects.html, life.html, contact.html, privacy.html, 404.html (same header/footer), css/style.css, js/i18n.js (language switch kk/ru/en from i18n/*.json), js/menu.js (mobile menu), js/contact.js (client validation), contact.php (server validation, appends JSON lines to data/messages.log), data/.htaccess (deny all), .htaccess (HTTPS redirect, ErrorDocument 404, headers), i18n/kk.json, ru.json, en.json, README.md, AGENTS.md.
+
+Requirements: read C:\Users\ayanz\se-practice\tsis-01\report.md sections 2.2 and 2.3 (FR-01..FR-10, NFR-01..NFR-07, acceptance criteria AC-01..AC-09). Constraints: hosted on InfinityFree free plan (Apache + PHP, mail() disabled, no Node), no frameworks, no build step, no personal data beyond report section 3.2.
+
+Review the code against: (1) the requirements and acceptance criteria, (2) security (form handling, injection, spam, data exposure, headers, secrets), (3) accessibility (WCAG 2.1 AA: semantics, labels, focus, contrast, aria use, language attributes), (4) maintainability (duplication, content separated from presentation, naming, dead code).
+
+Report at most 10 findings, most important first. For each: an ID (R1, R2...), the file and line, what is wrong, why it matters, the requirement or quality it touches, and a concrete fix. Say which findings you are confident about and which are uncertain. Keep the whole report under 700 words. Plain text, no tables.
 ```
 
 ### 8.3 Suggestions and decisions
@@ -403,11 +460,16 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | # | Suggestion | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+| 1 | R4: on a phone without JavaScript the menu is hidden and the button does nothing (FR-09, AC-03) | accepted | a visitor must always be able to navigate; I confirmed it by reading the CSS: .site-nav was display:none under 760 px with no JS fallback | 3d26a8c: js/menu.js adds class js to html; CSS hides the menu only under .js; test T-07 still PASS |
+| 2 | R2: contact.php has no rate limit and no size cap, so a bot can fill the disk (NFR-05) | accepted | InfinityFree has a disk and inode quota; one bot could break the form for everyone | 3d26a8c: 5 messages per visitor per hour (IP stored only as a hash), refuse once the log passes 1 MB |
+| 3 | R3: no HSTS and no Content-Security-Policy (NFR-05) | accepted | HSTS closes the first-request downgrade; CSP blocks injected scripts; I moved the only inline style (404.html) into the CSS first | 3d26a8c: .htaccess sends both headers; TO DO: curl -I on the public URL to see that InfinityFree passes them |
+| 4 | R7: the footer GitHub links open a new tab without saying so (WCAG 3.2.5) | accepted | the projects and contact links already said it; the footer was inconsistent | 3d26a8c: "(opens in a new tab)" in all 7 footers, translated |
+| 5 | R1: without JavaScript the timer field is 0, so a real person is treated as a bot and told "sent" while nothing is saved (FR-07, AC-06) | corrected | the bug is real, but the suggested fix (a signed server time stamp or a session) is too much for this form; I kept the honeypot for everyone and apply the 3-second timer only when JS filled the field | 3d26a8c: contact.php line with ($started > 0 && …) |
+| 6 | R5: the browser accepts имя@пример.рф but PHP refuses it, and the visitor loses the text (AC-06) | corrected | accepted the problem, not the whole fix: the browser now uses the same ASCII rule as PHP, so the error appears before sending; I did not add per-field errors from the server | 3d26a8c: new regex in js/contact.js; T-11 PASS |
+| 7 | R8: three role="alert" errors can be read at once (WCAG) | accepted | focus moves to the first bad field and each field has aria-describedby to its error, so the alerts only repeat | 3d26a8c: role="alert" removed from contact.html |
+| 8 | R6: English text is in the HTML and in en.json, the header is copied 7 times, there are 3 scripts; merge them or rewrite NFR-07 | rejected | the English text in the HTML is the deliberate no-JS fallback from design decision 1 (§4.4); 7 static pages with no build step means a copied header; the key diff script in §7.3 catches drift between the three languages | design decision 1; key diff output in §7.3; AGENTS.md says to change the header in all seven files |
+| 9 | R9: muted text #8f897f may fall under 4.5:1 on the raised surface | rejected | no muted text sits on the raised surface: the hints and meta lines sit on the page and the cards | T-13: lowest pair is 5.0:1 (muted on card); muted on page 5.26:1 |
+| 10 | R10: the privacy page gives no retention period for messages (FR-08, NFR-04) | accepted | a visitor should know how long the message is kept | 3d26a8c: "I delete every message within 6 months" in all three languages |
 
 ---
 
