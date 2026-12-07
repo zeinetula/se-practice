@@ -18,7 +18,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Exact model (with its version, or `not displayed`) | claude-opus-5-5 (Claude Opus 5.5) |
 | Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | static HTML5, one hand-written CSS file, vanilla JavaScript (ES2020) for the language switch, one small PHP script for the contact form; no CSS framework, no build step |
 | Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | Kazakh (kk), Russian (ru), English (en) |
-| Hosting (InfinityFree, the subdomain) | InfinityFree, free subdomain: TO BE CREATED |
+| Hosting (InfinityFree, the subdomain) | InfinityFree free plan, account if0_43636248, subdomain ayan-zeinetula.infinityfreeapp.com |
 
 ---
 
@@ -112,7 +112,7 @@ At least one criterion per story, in Given / When / Then:
 | Accessibility pass: focus, contrast, alt texts | NFR-03, US-08 | should | 2 | done |
 | Street-style visual design (unslop pass) | NFR-02 | should | 2 | done |
 | My photo on the home page | FR-01 | could | 2 | waiting for the photo |
-| Deploy to InfinityFree over HTTPS | NFR-05 | must | 2 | to do |
+| Deploy to InfinityFree over HTTPS | NFR-05 | must | 2 | done |
 
 ### 2.5 Checkpoints
 
@@ -125,7 +125,7 @@ is optional: a question you asked me, and the answer, if any.
 | CP2 Design | 2026-12-07 | 78dac27 | none | §4 and design/: sitemap, desktop and mobile wireframes (SVG), use-case, sequence and component diagrams in PlantUML, architecture, three decisions, reused parts |
 | CP3 Prototype | 2026-12-07 | 776c8c3 | none | first AI output in site/, unchanged; then c7c156b fixed the overflow T-05 found at 360 px and translated the last English labels, 3f6a33e added a favicon |
 | CP4 Quality | 2026-12-07 | 3d26a8c | none | §5–§8: clean-up, translations table, 17 executed tests, the agentic review and its ten findings applied or rejected (R1–R10) |
-| CP5 Launch | TO DO | TO DO | | TO DO: deployment on InfinityFree, deployed checks, screenshots, reflection |
+| CP5 Launch | 2026-12-07 | TO DO | | deployed to InfinityFree (if0_43636248) with deploy.py; T-19 and §9.2 checked on the public URL; TO DO: screenshots, T-18, user test, reflection, tag |
 
 ---
 
@@ -324,7 +324,7 @@ first four each at least once. Use the columns of your three languages.
 | How I reviewed the translations (and which tools assisted) | the assistant (Claude Code) drafted all three JSON files; I read ru.json and kk.json line by line against en.json and corrected them: TO DO BY ME, list the corrections here. A script checks that the three files have the same 115 keys and that every data-i18n key used in the HTML exists |
 | How the switch keeps the visitor on the same page | js/i18n.js never navigates: it replaces the texts in place and only changes ?lang= with history.replaceState; it also adds ?lang= to every internal link, so the next page opens in the same language; the choice is also kept in localStorage |
 | `lang` attribute per language | the HTML starts as lang="en" (the English fallback text); js/i18n.js sets document.documentElement.lang to kk, ru or en after it loads the texts; each language button has its own lang attribute so screen readers pronounce Қаз and Рус correctly |
-| UTF-8 and Kazakh letters checked on the deployed site | every page has <meta charset="utf-8">, .htaccess sends UTF-8 for HTML, JSON, CSS and JS; locally the letters ә ғ қ ң ө ұ ү і render in both fonts (checked in "Қызығушылықтар", "Ақпараттық", "Байланыс"); the deployed check: TO DO after upload |
+| UTF-8 and Kazakh letters checked on the deployed site | every page has <meta charset="utf-8">, .htaccess sends UTF-8 for HTML, JSON, CSS and JS; locally the letters ә ғ қ ң ө ұ ү і render in both fonts (checked in "Қызығушылықтар", "Ақпараттық", "Байланыс"); on the deployed site all 7 pages load i18n/kk.json and show ә ғ қ ң ө ұ ү і correctly ("Қызығушылықтар", "Ақпараттық жүйелер"); the server sends Content-Type text/html; charset=UTF-8; both fonts load (document.fonts: Rubik 400/500, Rubik Spray Paint 400) |
 
 ---
 
@@ -344,7 +344,7 @@ Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
 | AC-06 | FR-07, NFR-05 | T-09, T-10, T-11 (saving on the server: T-19) | PASS |
 | AC-07 | FR-08 | T-17 | PASS |
 | AC-08 | NFR-03 | T-12, T-13 | PASS |
-| AC-09 | FR-10 | T-19 | not run yet |
+| AC-09 | FR-10 | T-19 | PASS |
 
 ### 7.2 Executed tests
 
@@ -374,7 +374,7 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 | T-20 | language switching | press Қаз on index.html in Russian, after the transitions were added | the texts cross-fade through a view transition and the page stays | document.startViewTransition was called, the texts became Kazakh, html lang=kk, the helper class lang-switch was removed after the animation | PASS | local: python -m http.server, Claude desktop built-in browser (Chromium), 2026-12-07 |
 | T-21 | responsive layout | overflow scan at 320 and 360 px on all 7 pages × 3 languages (42 pairs), after the transitions were added | no page wider than the screen | first run at 320 px: index.html 7 px too wide (the plans path: "Магистратура", "Докторантура" did not fit a third of the row); fixed by stacking the path under 480 px and a tighter header under 380 px; rerun: 0 on all 42 | PASS | local: python -m http.server, Claude desktop built-in browser (Chromium), 2026-12-07 |
 | T-18 | browser compatibility | TO DO BY ME: open the site in Firefox and in the phone's own browser | same layout and switch | not run yet | not run | TO DO |
-| T-19 | deployed-site | TO DO after upload: send a real message on the public URL, open /data/messages.log, open /abc (AC-09), check the padlock | saved, 403, our 404 page, HTTPS | not run yet | not run | TO DO |
+| T-19 | deployed-site | on the public URL: send a real message from the Russian contact page; open /data/messages.log; open /nothing-here?lang=kk (AC-09); open the http:// address; request every page and file | saved and confirmed in Russian; 403; our 404 page in Kazakh; redirect to https; all 200 | status=sent with "Спасибо, сообщение сохранено…"; /data/messages.log → 403 Forbidden; /nothing-here → 404 with "Бет табылмады — Ayan Zeinetula"; http://…/studies.html → https://…/studies.html; 15 pages and files 200; CSP and nosniff headers present, HSTS not sent by the host | PASS | deployed: https://ayan-zeinetula.infinityfreeapp.com, Claude desktop built-in browser (Chromium), 2026-12-07 |
 
 ### 7.3 Automated checks
 
@@ -417,7 +417,7 @@ With at least one other person. Their role, not their name.
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | configured, to be confirmed on the host | .htaccess redirects every http request to https (also behind InfinityFree's proxy, X-Forwarded-Proto) and sends HSTS for one year (review R3); TO DO: padlock check on the public URL, T-19 |
+| HTTPS | done | the free subdomain is covered by InfinityFree's system-wide certificate (custom certificates are not offered for free subdomains); http://…/studies.html redirects to https (T-19); the HSTS header from .htaccess is not passed by the host, the CSP header is |
 | Input validation | done on both sides | js/contact.js checks name, e-mail and length (T-09–T-11); contact.php checks them again with the same e-mail rule, length limits 100 / 254 / 2000, a honeypot, a 3-second timer, 5 messages per visitor per hour and a 1 MB cap on the log (R1, R2); nothing typed is printed back into a page; CSP allows only our own scripts |
 | Secret handling | no secrets exist | the site needs no keys; grep for password, secret, token, api key, ftp in site/ found nothing; checker W2 PASS; data/messages.log and data/rate.json are in site/.gitignore; InfinityFree and GitHub passwords are only in my password manager |
 | Authentication (`none`, or the threat model) | none | there is no login and nothing private on the site; messages are read only in the InfinityFree file manager, behind my account login |
@@ -481,12 +481,12 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | | |
 | --- | --- |
-| Public URL (https://…) | |
-| Final commit | |
-| Release tag | |
-| Launch date | |
-| Hosting limitations | |
-| Known limitations | |
+| Public URL (https://…) | https://ayan-zeinetula.infinityfreeapp.com |
+| Final commit | 76b644e (site/ as uploaded with deploy.py on 2026-12-07) |
+| Release tag | tsis-01-release (TO DO: create and push) |
+| Launch date | 2026-12-07 |
+| Hosting limitations | free subdomain only, with the host's shared certificate; the host strips the HSTS header; first visits pass InfinityFree's anti-bot check, which adds ?i=1 to the address; a new domain can take up to 72 hours to reach every DNS resolver; mail() not used, messages are read in the file manager |
+| Known limitations | without JavaScript only English is shown; page transitions animate only in Chromium browsers and Safari 18+; no photo yet; Firefox and a real phone not tested yet (T-18) |
 
 ### 9.2 Checks on the deployed site
 
@@ -494,11 +494,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | | |
-| Every navigation path | | |
-| Every asset (images, fonts, styles) | | |
-| Every form | | |
-| Mobile layout | | |
+| Every language | PASS | all 7 pages opened with ?lang=kk: html lang=kk and the Kazakh title on each; ru and en checked on the home page and the contact page |
+| Every navigation path | PASS | 7 pages and 404 reached; menu links carry ?lang=; http redirects to https |
+| Every asset (images, fonts, styles) | PASS | css, 3 js, 3 json, favicon all 200; Rubik and Rubik Spray Paint loaded |
+| Every form | PASS | real message sent, status=sent shown in Russian; data/ answers 403 |
+| Mobile layout | PASS | home at 375×812 on the public URL: scrollWidth 375 = viewport, menu button shown |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 

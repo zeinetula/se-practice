@@ -24,12 +24,12 @@ assistant:
   model:                        # exactly as in report.md section 1, or: not displayed
 
 site:                           # exactly as in report.md section 9.1
-  url:                          # https://your-name.infinityfreeapp.com  - HTTPS, no student ID
+  url: "https://ayan-zeinetula.infinityfreeapp.com"   # HTTPS, no student ID
   final_commit:                 # the commit the release was built from
   release_tag:                  # e.g. tsis-01-release
-  launch_date:                  # YYYY-MM-DD
-  languages: []                 # the language codes of the site, e.g. [kk, ru, en]
-  authentication:               # none | implemented
+  launch_date: "2026-12-07"
+  languages: [kk, ru, en]
+  authentication: none
 
 counts:                         # the checker prints these under --json "measured"
   functional_requirements:      # FR rows in report.md 2.2
