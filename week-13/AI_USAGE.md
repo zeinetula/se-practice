@@ -29,7 +29,7 @@ The assistant ran the checks written in §8.2 and chose the labels.
 No other tool than Claude Code (Claude Opus 5.5). It also wrote the two issues, the PR description,
 my two answers to the reviewer, lab-report.md sections 1-9, `submission.yml` and this file, ran every command, and took the screenshots.
 The AI review and the agent-task answer come from the same session that wrote the change, so they are
-not an independent second opinion. I supplied the reflection (§10); the assistant pasted it unchanged.
+not an independent second opinion. I supplied the reflection (§10); the assistant pasted it and cut two words ("before merging") to fit the limit.
 
 **Every terminal output in lab-report.md was pasted from a real run, unedited:** yes
 
