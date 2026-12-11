@@ -596,7 +596,9 @@ is copied to paper before the screening, because it exists only in that browser.
 
 <!-- Write your reflection below this line -->
 
-**Next improvement:**
+AI sped up building both the plain JavaScript app and the Node-RED flow, and its review flagged real edge-case bugs. However, trusting its output without manual checks would have left serious defects in place. First, the AI-generated code only checked that saved storage data was an array, not each item's shape; when I manually tested a saved entry with "4" as seats, the counter broke and showed "-30 left" (finding 1). Second, its validation accepted "01" as a seat count even though the contract only allowed 1 to 4 (finding 3), which slipped past the eleven initial tests until I tried it in the browser. Third, testing the Node-RED version showed that typed names were rendered as HTML rather than plain text, turning `<img src=x>` into a real image element before escaping was added. Finally, the reviewer itself made mistakes: in finding 8, it claimed refusals could show "Only undefined seats left", which I disproved by reading main.js and checking T4 and T6. Overall, AI gave me useful drafts and leads, but every claim still needed hands-on verification.
+
+**Next improvement:** Make the module tests run the real submit step from `main.js` instead of their own copy of it, because all 13 tests still passed when saving was removed (finding 6).
 
 ---
 
@@ -634,4 +636,4 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| L16 | the reflection in section 10 is not written yet: it has to be my own text, without the assistant |
+| none | |
