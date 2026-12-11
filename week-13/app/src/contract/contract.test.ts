@@ -89,6 +89,27 @@ describe('README 3.5: the eight shared cases', () => {
   });
 });
 
+describe('Week 13 regression: the message for a request over 120 minutes', () => {
+  test('C3: 121 minutes is too_long and says the limit', () => {
+    const r = checkAvailability(contractRequest('11:30', 121));
+    expect(r.isAvailable).toBe(false);
+    expect(r.reasonCode).toBe('too_long');
+    expect(r.message).toBe(
+      '121 minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less.',
+    );
+  });
+
+  test('C3: the message names the duration that was entered, not a fixed 121', () => {
+    const r = checkAvailability(contractRequest('11:30', 300));
+    expect(r.reasonCode).toBe('too_long');
+    expect(r.message).toMatch(/^300 minutes is too long/);
+  });
+
+  test('C2: 120 minutes, the limit, is still available', () => {
+    expect(checkAvailability(contractRequest('11:30', 120)).reasonCode).toBe('available');
+  });
+});
+
 describe('README 3.3: the rule order (first failing rule wins)', () => {
   test('past and too long -> past_time (rule 2 before rule 3)', () => {
     expect(checkAvailability(contractRequest('08:00', 150)).reasonCode).toBe('past_time');
