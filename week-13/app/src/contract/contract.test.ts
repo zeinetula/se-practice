@@ -6,6 +6,7 @@ import { describe, expect, test } from 'vitest';
 import { checkAvailability, contractRequest } from './availability';
 import type { AvailabilityRequest } from './availability';
 import { BOOKINGS, ROOM_NAME } from './fixedData';
+import { messageFor } from './messages';
 import { parseDuration } from './validation';
 
 const B1_B2 = [
@@ -86,6 +87,39 @@ describe('README 3.5: the eight shared cases', () => {
       checkAvailability(contractRequest(start, d, { bookings }));
     }
     expect(bookings).toEqual(B1_B2);
+  });
+});
+
+describe('Week 13 regression: the message for a request over 120 minutes', () => {
+  test('C3: 121 minutes is too_long and says the limit', () => {
+    const r = checkAvailability(contractRequest('11:30', 121));
+    expect(r.isAvailable).toBe(false);
+    expect(r.reasonCode).toBe('too_long');
+    expect(r.message).toBe(
+      '121 minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less.',
+    );
+  });
+
+  test('C3: the message names the duration that was entered, not a fixed 121', () => {
+    const r = checkAvailability(contractRequest('11:30', 300));
+    expect(r.reasonCode).toBe('too_long');
+    expect(r.message).toMatch(/^300 minutes is too long/);
+  });
+
+  test('C2: 120 minutes, the limit, is still available', () => {
+    const r = checkAvailability(contractRequest('11:30', 120));
+    expect(r.isAvailable).toBe(true);
+    expect(r.reasonCode).toBe('available');
+    expect(r.message).toBe(`${ROOM_NAME} is available 11:30-13:30.`);
+  });
+
+  test('messageFor words too_long from the start and end it is given', () => {
+    expect(messageFor({ reasonCode: 'too_long', start: 690, end: 811 })).toMatch(/^121 minutes is too long/);
+  });
+
+  test('121 minutes at the end of the day: too_long up to 24:00, invalid_time after it', () => {
+    expect(checkAvailability(contractRequest('21:59', 121)).reasonCode).toBe('too_long');
+    expect(checkAvailability(contractRequest('23:30', 121)).reasonCode).toBe('invalid_time');
   });
 });
 
