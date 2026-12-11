@@ -415,7 +415,6 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | --- | --- |
 | L7 | Hevilim has not reviewed PR #22 yet |
 | L8 | My review of the Hevilim PR is not posted yet |
-| L13 | The reflection is mine to write, without the assistant |
 
 ---
 
@@ -430,3 +429,11 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      it is the student's own input. Issue #5's test now pins both the code and the limit." -->
 
 <!-- Write your reflection below this line -->
+
+For issue #20 (case C3, 121 minutes), we changed only the too_long message: previously, the student saw "A booking can last at most 120 minutes." with neither the entered duration nor what to do, whereas now it states 121, the 120 limit, and asks to choose 120 minutes or less.
+
+Checking showed that a test using only 121 minutes would pass even if 121 were hard-coded, so issue #21 added a 300-minute test to verify the duration calculation; the AI review also spotted a missing boundary case at 24:00.
+
+Even though all 80 tests pass, my PR (zeinetula/se-practice#22) cannot be merged: Gate 5 requires approval from Hevilim, and no review has arrived yet (just as I have not posted my review on Hevilim/se-practice#22).
+
+Next time, I will invite my partner earlier and check the diff and AI findings myself before committing.
