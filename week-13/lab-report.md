@@ -446,6 +446,6 @@ For issue #20 (case C3, 121 minutes), we changed only the too_long message: prev
 
 Checking showed that a test using only 121 minutes would pass even if 121 were hard-coded, so issue #21 added a 300-minute test to verify the duration calculation; the AI review also spotted a missing boundary case at 24:00.
 
-Even though all 80 tests pass, my PR (zeinetula/se-practice#22) cannot be merged: Gate 5 requires approval from Hevilim, and no review has arrived yet (just as I have not posted my review on Hevilim/se-practice#22).
+On PR #22, Hevilim flagged that messageFor defaults to 0 ("0 minutes") and that C2 checked only reasonCode. After his approval, commit 414603e added a direct messageFor test, pinned C2's full output, and added 21:59 and 23:30 boundary tests before merging.
 
 Next time, I will invite my partner earlier and check the diff and AI findings myself before committing.
