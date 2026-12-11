@@ -166,6 +166,13 @@
             },
             {
                 "t": "set",
+                "p": "request.shown",
+                "pt": "msg",
+                "to": "$replace($replace(request.name, \"&\", \"&amp;\"), \"<\", \"&lt;\")",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
                 "p": "request.seats",
                 "pt": "msg",
                 "to": "payload.seats ? $trim(payload.seats) : \"\"",
@@ -332,11 +339,40 @@
         "property": "payload",
         "action": "obj",
         "pretty": false,
-        "x": 300,
+        "x": 290,
         "y": 260,
         "wires": [
             [
+                "valid1"
+            ]
+        ]
+    },
+    {
+        "id": "valid1",
+        "type": "switch",
+        "z": "f1",
+        "name": "Is it a valid list?",
+        "property": "$type(payload) = \"array\" and $count(payload[$type(name) = \"string\" and seats in [1,2,3,4]]) = $count(payload)",
+        "propertyType": "jsonata",
+        "rules": [
+            {
+                "t": "true"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "x": 300,
+        "y": 340,
+        "wires": [
+            [
                 "calc"
+            ],
+            [
+                "e_sto"
             ]
         ]
     },
@@ -361,7 +397,7 @@
                 "tot": "jsonata"
             }
         ],
-        "x": 500,
+        "x": 510,
         "y": 260,
         "wires": [
             [
@@ -444,7 +480,7 @@
                 "t": "set",
                 "p": "message",
                 "pt": "msg",
-                "to": "request.name & \" already has a reservation. Nothing was changed.\"",
+                "to": "request.shown & \" already has a reservation. Nothing was changed.\"",
                 "tot": "jsonata"
             }
         ],
@@ -568,7 +604,7 @@
                 "t": "set",
                 "p": "message",
                 "pt": "msg",
-                "to": "\"Reserved \" & request.seats & (request.seats = \"1\" ? \" seat\" : \" seats\") & \" for \" & request.name & \". \" & left & (left = 1 ? \" seat\" : \" seats\") & \" left.\"",
+                "to": "\"Reserved \" & request.seats & (request.seats = \"1\" ? \" seat\" : \" seats\") & \" for \" & request.shown & \". \" & left & (left = 1 ? \" seat\" : \" seats\") & \" left.\"",
                 "tot": "jsonata"
             }
         ],
@@ -589,6 +625,7 @@
         "scope": [
             "read",
             "parse",
+            "valid1",
             "calc",
             "add",
             "str",
@@ -689,7 +726,36 @@
         "y": 580,
         "wires": [
             [
+                "valid2"
+            ]
+        ]
+    },
+    {
+        "id": "valid2",
+        "type": "switch",
+        "z": "f1",
+        "name": "Is it a valid list?",
+        "property": "$type(payload) = \"array\" and $count(payload[$type(name) = \"string\" and seats in [1,2,3,4]]) = $count(payload)",
+        "propertyType": "jsonata",
+        "rules": [
+            {
+                "t": "true"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "x": 500,
+        "y": 580,
+        "wires": [
+            [
                 "left2"
+            ],
+            [
+                "unk"
             ]
         ]
     },
@@ -707,7 +773,7 @@
                 "tot": "jsonata"
             }
         ],
-        "x": 490,
+        "x": 680,
         "y": 580,
         "wires": [
             [
@@ -724,6 +790,7 @@
         "scope": [
             "refresh",
             "parse2",
+            "valid2",
             "left2"
         ],
         "uncaught": false,
@@ -785,7 +852,7 @@
         "width": 0,
         "height": 0,
         "className": "",
-        "x": 760,
+        "x": 900,
         "y": 580,
         "wires": []
     },
@@ -827,7 +894,7 @@
         "width": 0,
         "height": 0,
         "className": "",
-        "x": 770,
+        "x": 910,
         "y": 640,
         "wires": [
             []
