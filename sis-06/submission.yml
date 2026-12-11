@@ -45,7 +45,7 @@ checker:                        # from your LAST run of python tests/check_sis.p
   pass: 21
   fail: 1
   error: 0
-  commit: "16e8db3"   # the commit you ran it at: git rev-parse --short HEAD
+  commit: "3c90afc"   # the commit you ran it at: git rev-parse --short HEAD
                                 # (normally the commit just before you commit this file — that is fine)
   known_fails: [L16]               # every check still FAIL or ERROR, as in report.md 11.3, e.g. [E2]
 
