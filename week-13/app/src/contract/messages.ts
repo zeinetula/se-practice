@@ -31,7 +31,7 @@ export function messageFor(details: {
     case 'past_time':
       return `Choose a start time later than now (${formatTime(now)}).`;
     case 'too_long':
-      return `A booking can last at most ${MAX_BOOKING_MINUTES} minutes.`;
+      return `${end - start} minutes is too long: a booking can last at most ${MAX_BOOKING_MINUTES} minutes. Choose ${MAX_BOOKING_MINUTES} minutes or less.`;
     case 'room_blocked':
       return `${ROOM_NAME} is blocked.`;
     case 'overlap':
