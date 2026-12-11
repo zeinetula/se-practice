@@ -266,12 +266,14 @@ The diff is focused: one message line and three tests, every C1-C7 reason code i
 
 | # | My comment | The author's answer | Changed |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | Is "or split the booking" intended? A student could book 11:30-13:30 and then 13:30 for 1 minute, and each request passes AC2, so the message suggests a way around the 120-minute limit. "Choose 120 minutes or less" already says what to do. I would remove the last part, or explain in the PR why splitting is allowed. | No answer from Hevilim yet, at 22:46 on 11 December | Not known yet |
+| 2 | The regression test only checks 121, so it does not prove that the message shows the entered duration. If I replace `${decision.end - decision.start}` with a hard-coded `121` in `availability.ts`, all 135 tests still pass, but a 300-minute request would say "121 minutes is too long". Could you add a second value, e.g. `check('11:30', '300')`, and expect the message to start with "300 minutes is too long"? | No answer from Hevilim yet, at 22:46 on 11 December | Not known yet |
 
-**Decision:** approve / request changes / reject
+**Decision:** approve
 
 <!-- My justification, as I wrote it on the PR. Write below this line -->
+
+Approve: only the C3 message changes, the reason codes for C1-C6 match the expected ones, and all 135 tests pass. My two comments are not blocking, but please answer both before the merge. Also, this PR targets `week-13`, not the default branch, so "Closes #20 and #21" will not close the issues automatically. Please close them by hand after the merge. This review was prepared and posted with Claude Code (Claude Opus 5.5) at my request.
 
 ---
 
@@ -426,7 +428,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| L8 | My review of the Hevilim PR is not posted yet |
+| none | The run is clean. Still open: Hevilim has not answered the two comments in 7.2 yet |
 
 ---
 

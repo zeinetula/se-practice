@@ -18,7 +18,7 @@ The assistant wrote, tested and committed both files at my request.
 
 **My reviewer never pushed, merged or committed a suggestion in my repository:** yes
 
-**The review comments I wrote on my classmate's PR are my own, not an assistant's:** not posted yet. The assistant drafted two comments for me
+**The review comments I wrote on my classmate's PR are my own, not an assistant's:** no. The assistant read the diff, ran the tests, wrote both comments and the approval, and posted them at my request. The review on GitHub says so
 
 **I classified every AI finding in §8.2 after checking it myself:** no
 
