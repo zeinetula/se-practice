@@ -1,0 +1,13 @@
+#1 saved [null] -> "" | left: "" | rows: 0 | page errors: Cannot read properties of null (reading 'seats') ; Cannot read properties of null (reading 'seats') | saved after: [null]
+#1 saved [{}] -> "" | left: "NaN" | rows: 1 | page errors: Cannot read properties of undefined (reading 'toLowerCase') | saved after: [{}]
+#1 saved [{"name":"Aigerim","seats":"4"}] -> "Reserved 2 seats for Timur. 6 seats left." | left: "-30" | rows: 2 | page errors: none | saved after: [{"name":"Aigerim","seats":"4"},{"name":"Timur","seats":2}]
+#1 saved [{"name":"Aigerim","seats":-100}] -> "Reserved 2 seats for Timur. 110 seats left." | left: "110" | rows: 2 | page errors: none | saved after: [{"name":"Aigerim","seats":-100},{"name":"Timur","seats":2}]
+#2 setItem throws -> "" | left: "5" | rows: 2 | page errors: Uncaught QuotaExceededError: full
+#2 getItem throws -> "" | left: "5" | rows: 2 | page errors: Uncaught SecurityError: blocked
+#3 seats "01" -> "Reserved 1 seat for Timur. 4 seats left." | left: "4" | rows: 3
+#3 seats "0003" -> "Reserved 3 seats for Timur. 2 seats left." | left: "2" | rows: 3
+#3 seats "+1" -> "Choose a whole number of seats from 1 to 4." | left: "5" | rows: 2
+#3 seats "1e0" -> "Choose a whole number of seats from 1 to 4." | left: "5" | rows: 2
+#5 name one emoji -> "Reserved 1 seat for 😀. 4 seats left." | left: "4" | rows: 3
+#10 tab 1 -> "Reserved 4 seats for Timur. 1 seat left." | left: "1" | rows: 3
+#10 tab 2 without reload -> "" | left: "5" | rows: 2

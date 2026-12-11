@@ -1,0 +1,13 @@
+#1 saved [null] -> "The seat list cannot be read. Nothing was saved." | left: "unknown" | rows: 0 | page errors: none | saved after: [null]
+#1 saved [{}] -> "The seat list cannot be read. Nothing was saved." | left: "unknown" | rows: 0 | page errors: none | saved after: [{}]
+#1 saved [{"name":"Aigerim","seats":"4"}] -> "The seat list cannot be read. Nothing was saved." | left: "unknown" | rows: 0 | page errors: none | saved after: [{"name":"Aigerim","seats":"4"}]
+#1 saved [{"name":"Aigerim","seats":-100}] -> "The seat list cannot be read. Nothing was saved." | left: "unknown" | rows: 0 | page errors: none | saved after: [{"name":"Aigerim","seats":-100}]
+#2 setItem throws -> "The seat list cannot be read. Nothing was saved." | left: "5" | rows: 2 | page errors: none
+#2 getItem throws -> "The seat list cannot be read. Nothing was saved." | left: "unknown" | rows: 0 | page errors: none
+#3 seats "01" -> "Choose a whole number of seats from 1 to 4." | left: "5" | rows: 2
+#3 seats "0003" -> "Choose a whole number of seats from 1 to 4." | left: "5" | rows: 2
+#3 seats "+1" -> "Choose a whole number of seats from 1 to 4." | left: "5" | rows: 2
+#3 seats "1e0" -> "Choose a whole number of seats from 1 to 4." | left: "5" | rows: 2
+#5 name one emoji -> "Reserved 1 seat for 😀. 4 seats left." | left: "4" | rows: 3
+#10 tab 1 -> "Reserved 4 seats for Timur. 1 seat left." | left: "1" | rows: 3
+#10 tab 2 without reload -> "" | left: "5" | rows: 2
