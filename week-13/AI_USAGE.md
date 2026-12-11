@@ -14,7 +14,7 @@ including anything an AI tool produced.
 <!-- Name anything you committed without reading. -->
 The assistant wrote, tested and committed both files at my request.
 
-**My pull request was approved by a classmate, never by me or by a second account of mine:** no approval yet: the review is pending, and I have not approved it myself
+**My pull request was approved by a classmate, never by me or by a second account of mine:** yes
 
 **My reviewer never pushed, merged or committed a suggestion in my repository:** yes
 
@@ -27,7 +27,7 @@ The assistant ran the checks written in §8.2 and chose the labels.
 **I used another assistant as well (to write the issues, the PR description, to explain an error …):** yes
 <!-- If "yes": which one, the exact model, and for which part. -->
 No other tool than Claude Code (Claude Opus 5.5). It also wrote the two issues, the PR description,
-lab-report.md sections 1-9, `submission.yml` and this file, ran every command, and took the screenshots.
+my two answers to the reviewer, lab-report.md sections 1-9, `submission.yml` and this file, ran every command, and took the screenshots.
 The AI review and the agent-task answer come from the same session that wrote the change, so they are
 not an independent second opinion. I supplied the reflection (§10); the assistant pasted it unchanged.
 

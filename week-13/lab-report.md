@@ -84,14 +84,14 @@ $ npm test
 | Acceptance criteria | AC2: 121 is still `too_long`, 120 is still `available`. AC6: the message names 120, names 121 and says what to do. AC5: bookings still exactly B1 and B2 | AC6, C3: `too_long` and the message names 120 and 121. AC2, C2: 120 minutes is still `available`. The whole suite passes |
 | Owner (assignee) | zeinetula | zeinetula |
 | Labels | enhancement | enhancement |
-| Status (board column or open / closed) | open | open |
+| Status (board column or open / closed) | closed after the merge | closed after the merge |
 | Linked to | #21, and PR #22 | Related to #20, and PR #22 |
 
 ### 3.2 The board
 
 <!-- What evidence/issues.png shows: the board or the list, and where each issue is. Write below this line -->
 
-The issue list of my repository with the labels visible (no project board): #20 and #21 are both open, labelled `enhancement` and assigned to me. The third one, #1, is an old issue from September that has nothing to do with this week.
+The issue list of my repository with the labels visible (no project board): when it was taken, #20 and #21 were both open, labelled `enhancement` and assigned to me. The third one, #1, is an old issue from September that has nothing to do with this week.
 
 ---
 
@@ -112,13 +112,14 @@ One row per commit on the branch. The message is the one you wrote, copied.
 | --- | --- | --- |
 | 4d3f17b | Explain the 120-minute limit for long requests (#20) | #20 |
 | 7af1dd9 | Add the C3 regression test for 121 minutes (#21) | #21 |
+| 414603e | Pin the 120 and 24:00 boundaries after review (#21) | #21 |
 
 ### 4.3 The changed files
 
 | File in `app/` | What changed | Issue |
 | --- | --- | --- |
 | `src/contract/messages.ts` | The `too_long` sentence says the entered duration, the limit and what to do | #20 |
-| `src/contract/contract.test.ts` | Three tests: C3 with 121 minutes, C3 with 300 minutes, C2 with 120 minutes | #21 |
+| `src/contract/contract.test.ts` | Five tests: C3 with 121 minutes, C3 with 300 minutes, C2 with 120 minutes, `messageFor` called directly, and 121 minutes at the end of the day | #21 |
 
 ### 4.4 The message, before and after
 
@@ -152,7 +153,7 @@ The regression test (file and test name):
 
 <!-- e.g. src/request.test.ts, "C3: 121 minutes is too_long and says the limit". Write below this line -->
 
-`src/contract/contract.test.ts`, "C3: 121 minutes is too_long and says the limit". A second one, "C3: the message names the duration that was entered, not a fixed 121", uses 300 minutes. Both fail when the old message is put back; only the second fails when 121 is hard-coded.
+`src/contract/contract.test.ts`, "C3: 121 minutes is too_long and says the limit". A second one, "C3: the message names the duration that was entered, not a fixed 121", uses 300 minutes. Both fail when the old message is put back; only the second fails when 121 is hard-coded. The output below is the final branch, 414603e, after the review; before the review it was 80 tests.
 
 The test command and its **real** output on the branch:
 
@@ -165,16 +166,16 @@ $ npm test
 
  RUN  v3.2.7 C:/Users/ayanz/se-practice/week-13/app
 
- ✓ src/lib/availability.test.ts (3 tests) 4ms
  ✓ src/booking.test.ts (27 tests) 9ms
- ✓ src/contract/contract.test.ts (36 tests) 9ms
- ✓ src/explain.test.ts (12 tests) 72ms
- ✓ src/components/DecisionCard.test.tsx (2 tests) 6ms
+ ✓ src/lib/availability.test.ts (3 tests) 4ms
+ ✓ src/contract/contract.test.ts (38 tests) 10ms
+ ✓ src/explain.test.ts (12 tests) 61ms
+ ✓ src/components/DecisionCard.test.tsx (2 tests) 8ms
 
  Test Files  5 passed (5)
-      Tests  80 passed (80)
-   Start at  22:26:45
-   Duration  1.76s (transform 605ms, setup 0ms, collect 990ms, tests 100ms, environment 1ms, prepare 1.28s)
+      Tests  82 passed (82)
+   Start at  22:38:22
+   Duration  1.09s (transform 241ms, setup 0ms, collect 523ms, tests 90ms, environment 1ms, prepare 682ms)
 ```
 
 ### 5.3 Before and after
@@ -248,12 +249,14 @@ Copy each comment as written. **Changed:** what you changed in reply, or `no` an
 
 | # | The reviewer's comment | My answer | Changed |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | The duration here is `end - start`, and your Risks section says `messageFor` defaults both to 0. If a future caller reaches `too_long` without them, the student would read "0 minutes is too long". Could you add a test that calls `messageFor` for `too_long` directly, or pass the entered duration explicitly instead of computing it? | Good point. I added a test that calls `messageFor` directly for `too_long` with a start and an end. I kept `end - start`: `checkAvailability` is the only caller today and always passes both, so the student cannot see "0 minutes". The test does not cover a future caller that leaves them out, so that stays in Risks. | yes, 414603e: the direct test |
+| 2 | C2 only checks `reasonCode`. Could it also check `isAvailable` is true and the exact message "... is available 11:30-13:30", so the boundary at 120 is pinned the same way C3 is? A case like 23:30 + 121 (expected `invalid_time`, never a negative `too_long`) would also lock in the rule order the message relies on. | Agreed. C2 now also checks `isAvailable` and the exact message with 11:30-13:30. I added 23:30 + 121 as `invalid_time`, and 21:59 + 121, which ends exactly at 24:00, as `too_long`. | yes, 414603e: C2 and the two end-of-day cases |
 
-**Decision:** approve / request changes / reject
+**Decision:** approve
 
 <!-- The reviewer's justification, as written on the PR. Write below this line -->
+
+The diff is focused: one message line and three tests, every C1-C7 reason code is unchanged, and the 300-minute test shows the duration is not hard-coded. My two comments are improvements, not blockers.
 
 ### 7.2 The review I gave
 
@@ -315,6 +318,8 @@ The exact-string assertion in C3 (line 97) is strict: any rewording fails it. Th
 | tests | The C2 regression test checks only the reason code, not the sentence | `src/contract/contract.test.ts` line 109 | low | confirmed | Read the assertion: it compares `reasonCode` only. The T1 test pins the `available` sentence for 60 minutes, so the gap is small |
 | tests | No test for a long request that ends exactly at 24:00, where `too_long` meets `invalid_time` | `src/contract/contract.test.ts` line 102 | medium | confirmed | Searched the test file: there is no such case. A probe showed the code is right: 21:59 + 121 gives `too_long`, 22:00 + 121 gives `invalid_time` |
 
+The line numbers are those of 7af1dd9, the version that was reviewed. Both test findings were closed after the human review, in 414603e.
+
 ---
 
 ## 9. Tasks 8–9 — the background-agent task, the merge, the evidence
@@ -371,28 +376,36 @@ Approval. A human reviewer reads the PR and approves it before anyone merges. Th
 | Gate (deck slide 29) | Met | Evidence |
 | --- | --- | --- |
 | Issue is clear and linked to the PR | yes | #20 and #21 have behaviour and acceptance criteria; PR #22 names both |
-| Diff is focused; no secrets or unrelated changes | yes | `evidence/fix.diff`: 2 files in `app/src/contract/`, +22 −1, no keys |
-| Required tests pass and evidence is visible | yes | 80 of 80 tests pass (5.2), C1–C7 7/7 with the same reason codes (5.1), both in the PR |
-| Reviewer questions are answered | no | No review has arrived on PR #22 yet |
-| Human reviewer approves before merge | no | No approval by Hevilim on PR #22 yet; the collaborator invitation is pending |
+| Diff is focused; no secrets or unrelated changes | yes | `evidence/fix.diff`: 2 files in `app/src/contract/`, +35 −1, no keys |
+| Required tests pass and evidence is visible | yes | 82 of 82 tests pass on 414603e (5.2), C1–C7 7/7 with the same reason codes (5.1) |
+| Reviewer questions are answered | yes | Both comments of Hevilim have an answer on PR #22 and a change in 414603e (7.1) |
+| Human reviewer approves before merge | yes | Hevilim approved at 7af1dd9 before the merge. 414603e came after the approval: it adds only the tests Hevilim asked for, and was not approved again |
 
-**Decision:** NO MERGE
+**Decision:** MERGED
 
 | | |
 | --- | --- |
-| Merge commit (if merged) | |
-| Blocker and next step (if NO MERGE) | No review by Hevilim yet. Next step: Hevilim reviews PR #22, I answer every comment, then merge and close #20 and #21 |
+| Merge commit (if merged) | 551818a |
+| Blocker and next step (if NO MERGE) | none, merged |
 
 `git log --oneline --graph -n 12` on `week-13`, after the decision:
 
 ```text
 $ git log --oneline --graph -n 12
-* 9c13e6c week-13: before and after screenshots, fix.diff
+*   551818a Merge pull request #22 from zeinetula/fix/duration-feedback
+|\  
+| * 414603e Pin the 120 and 24:00 boundaries after review (#21)
+| * 7af1dd9 Add the C3 regression test for 121 minutes (#21)
+| * 4d3f17b Explain the 120-minute limit for long requests (#20)
+* | 7cdcca8 week-13: declaration (checker 18/3/0 at 27a7c68)
+* | 27a7c68 week-13: reflection
+* | d2d90a1 week-13: declaration (checker 17/4/0 at 22b9ac5)
+* | 22b9ac5 week-13: worksheet, AI review, agent task, disclosure and evidence
+* | 9c13e6c week-13: before and after screenshots, fix.diff
+|/  
 * d43cebd week-13: baseline with README and .gitignore
 * 2fe5a01 Part 3
 * 6adae3b Part 2
-* 5814c43 Part 1
-* 1ab84ba Part 1
 ```
 
 ### 9.4 The evidence trace
@@ -401,11 +414,11 @@ $ git log --oneline --graph -n 12
 | --- | --- |
 | Issue IDs | #20, #21 |
 | Branch | fix/duration-feedback |
-| Commit IDs | 4d3f17b, 7af1dd9 |
+| Commit IDs | 4d3f17b, 7af1dd9, 414603e, merge 551818a |
 | Pull request | #22 |
-| Reviewer | Hevilim (review pending) |
-| Test result | 80/80 tests, C1–C7 7/7 PASS |
-| Final merge status | NO MERGE: PR #22 is open, waiting for the review |
+| Reviewer | Hevilim (approved) |
+| Test result | 82/82 tests, C1–C7 7/7 PASS |
+| Final merge status | MERGED into `week-13` |
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
@@ -413,7 +426,6 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| L7 | Hevilim has not reviewed PR #22 yet |
 | L8 | My review of the Hevilim PR is not posted yet |
 
 ---
