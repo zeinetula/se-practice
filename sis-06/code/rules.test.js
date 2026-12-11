@@ -84,3 +84,9 @@ for (const text of ['null', '{}', '[null]', '[{}]', '[{"name":"Aigerim","seats":
     assert.equal(s.getItem(STORAGE_KEY), text);
   });
 }
+
+for (const value of ['01', '0003']) {
+  test(`finding 3: seats "${value}" are rejected`, () => {
+    assert.equal(press(fakeStorage(), 'Timur', value), MSG_SEATS);
+  });
+}
