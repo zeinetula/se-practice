@@ -1,7 +1,10 @@
 // The saved reservation list: JSON text in localStorage.
-import { SAMPLE_RESERVATIONS } from './config.js';
+import { SAMPLE_RESERVATIONS, MIN_SEATS, MAX_SEATS } from './config.js';
 
 export const STORAGE_KEY = 'cinema-club.reservations';
+
+const isReservation = (r) =>
+  typeof r?.name === 'string' && Number.isInteger(r.seats) && r.seats >= MIN_SEATS && r.seats <= MAX_SEATS;
 
 // Returns the list, or null when the saved text is damaged.
 export function load(storage = localStorage) {
@@ -9,7 +12,7 @@ export function load(storage = localStorage) {
   if (text === null) return [...SAMPLE_RESERVATIONS];
   try {
     const list = JSON.parse(text);
-    return Array.isArray(list) ? list : null;
+    return Array.isArray(list) && list.every(isReservation) ? list : null;
   } catch {
     return null;
   }

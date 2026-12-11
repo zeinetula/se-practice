@@ -76,3 +76,11 @@ test('T11 a damaged list is reported and kept', () => {
   assert.equal(press(s, 'Timur', '2'), 'The seat list cannot be read. Nothing was saved.');
   assert.equal(s.getItem(STORAGE_KEY), '[{"name":');
 });
+
+for (const text of ['null', '{}', '[null]', '[{}]', '[{"name":"Aigerim","seats":"4"}]', '[{"name":"Aigerim","seats":-100}]']) {
+  test(`finding 1: saved text ${text} counts as damaged`, () => {
+    const s = fakeStorage(text);
+    assert.equal(press(s, 'Timur', '2'), 'The seat list cannot be read. Nothing was saved.');
+    assert.equal(s.getItem(STORAGE_KEY), text);
+  });
+}
