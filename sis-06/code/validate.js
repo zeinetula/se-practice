@@ -9,7 +9,7 @@ export function validateRequest(rawName, rawSeats) {
 
   const text = String(rawSeats ?? '').trim();
   const seats = Number(text);
-  if (!/^\d+$/.test(text) || seats < MIN_SEATS || seats > MAX_SEATS) {
+  if (text !== String(seats) || !Number.isInteger(seats) || seats < MIN_SEATS || seats > MAX_SEATS) {
     return { ok: false, code: 'invalid_seats' };
   }
 
