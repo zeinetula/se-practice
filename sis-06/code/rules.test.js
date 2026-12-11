@@ -90,3 +90,13 @@ for (const value of ['01', '0003']) {
     assert.equal(press(fakeStorage(), 'Timur', value), MSG_SEATS);
   });
 }
+
+test('finding 2: storage that throws is reported, not thrown', () => {
+  const broken = {
+    getItem: () => { throw new Error('blocked'); },
+    setItem: () => { throw new Error('full'); },
+  };
+  assert.equal(load(broken), null);
+  assert.equal(save(SAMPLE_RESERVATIONS, broken), false);
+  assert.equal(save(SAMPLE_RESERVATIONS, fakeStorage()), true);
+});

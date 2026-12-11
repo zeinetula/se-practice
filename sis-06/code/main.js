@@ -17,7 +17,7 @@ function reserve(rawName, rawSeats) {
   if (!reservations) return { code: 'storage_error' };
 
   const result = decide(reservations, request.name, request.seats);
-  if (result.code === 'reserved') save(result.reservations);
+  if (result.code === 'reserved' && !save(result.reservations)) return { code: 'storage_error' };
   return { ...result, name: request.name, seats: request.seats };
 }
 
@@ -29,10 +29,13 @@ document.getElementById('form').addEventListener('submit', (event) => {
 });
 
 document.getElementById('reset').addEventListener('click', () => {
-  reset();
-  const box = document.getElementById('result');
-  delete box.dataset.code;
-  box.textContent = 'Sample data restored.';
+  if (reset()) {
+    const box = document.getElementById('result');
+    delete box.dataset.code;
+    box.textContent = 'Sample data restored.';
+  } else {
+    showResult(document, { code: 'storage_error' });
+  }
   refresh();
 });
 
