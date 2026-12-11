@@ -1,8 +1,8 @@
 # Week 13 — Lab report
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Ayan Zeinetula
+**Group:** Monday 16:00
+**Date:** 11 December 2026
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -14,15 +14,15 @@ Write GitHub's real issue and pull request numbers (`#4`, not "Issue 1") whereve
 
 | | |
 | --- | --- |
-| Starting point (`week-12`, `week-11` or `new`) | |
-| Baseline commit — Part 1, step 5 | |
-| Stack (language, framework, test runner) | |
-| Test command | |
-| My GitHub username | |
-| My reviewer's GitHub username (reviews my PR) | |
-| The classmate whose PR I review (GitHub username) | |
-| AI chat for Parts 7–8 (tool) | |
-| Its exact model (with its version, or `not displayed`) | |
+| Starting point (`week-12`, `week-11` or `new`) | week-12 |
+| Baseline commit — Part 1, step 5 | d43cebd |
+| Stack (language, framework, test runner) | TypeScript, React 18 with Vite 5, Vitest 3.2.7 |
+| Test command | `npm test` |
+| My GitHub username | zeinetula |
+| My reviewer's GitHub username (reviews my PR) | Hevilim |
+| The classmate whose PR I review (GitHub username) | Hevilim |
+| AI chat for Parts 7–8 (tool) | Claude Code (desktop app), the same session that wrote the change |
+| Its exact model (with its version, or `not displayed`) | Claude Opus 5.5 (claude-opus-5-5) |
 
 ---
 
@@ -32,15 +32,16 @@ Write GitHub's real issue and pull request numbers (`#4`, not "Issue 1") whereve
 
 | | |
 | --- | --- |
-| Setup command in `app/README.md` | |
-| Test command in `app/README.md` | |
-| What `app/.gitignore` excludes | |
+| Setup command in `app/README.md` | `npm ci` |
+| Test command in `app/README.md` | `npm test` |
+| What `app/.gitignore` excludes | `.env`, `node_modules/`, `dist/`, `dist-ssr/`, `coverage/`, logs, `*.local`, editor files |
 
 The output of `git check-ignore -v week-13/app/.env week-13/app/<your generated folder>`, from the
 repository root:
 
 ```text
-(paste here)
+$ git check-ignore -v week-13/app/.env week-13/app/node_modules
+week-13/app/.gitignore:24:.env	week-13/app/.env
 ```
 
 ### 2.2 The baseline tests
@@ -48,7 +49,24 @@ repository root:
 The test command and its **real** output on the baseline, before any change:
 
 ```text
-(paste here)
+$ npm test
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v3.2.7 C:/Users/ayanz/se-practice/week-13/app
+
+ ✓ src/lib/availability.test.ts (3 tests) 2ms
+ ✓ src/booking.test.ts (27 tests) 6ms
+ ✓ src/explain.test.ts (12 tests) 61ms
+ ✓ src/components/DecisionCard.test.tsx (2 tests) 9ms
+ ✓ src/contract/contract.test.ts (33 tests) 9ms
+
+ Test Files  5 passed (5)
+      Tests  77 passed (77)
+   Start at  22:26:22
+   Duration  1.40s (transform 194ms, setup 0ms, collect 536ms, tests 87ms, environment 1ms, prepare 893ms)
 ```
 
 ---
@@ -59,19 +77,21 @@ The test command and its **real** output on the baseline, before any change:
 
 | | Issue #1 — the message | Issue #2 — the regression test |
 | --- | --- | --- |
-| GitHub number | | |
-| Title | | |
-| Current behaviour | | |
-| Expected behaviour | | |
-| Acceptance criteria | | |
-| Owner (assignee) | | |
-| Labels | | |
-| Status (board column or open / closed) | | |
-| Linked to | | |
+| GitHub number | #20 | #21 |
+| Title | Improve feedback for invalid duration > 120 | Add a regression test for 121 minutes |
+| Current behaviour | 11:30 with 121 minutes gives `too_long` and "A booking can last at most 120 minutes." It names the limit, but not what was entered or what to do | No test pins the whole 121-minute message: nothing fails if it loses the entered duration or what to do |
+| Expected behaviour | The message names 120, the entered 121 and what to do. The reason code stays `too_long` | A test for 11:30 + 121 minutes (C3) that fails if the reason code or the message changes |
+| Acceptance criteria | AC2: 121 is still `too_long`, 120 is still `available`. AC6: the message names 120, names 121 and says what to do. AC5: bookings still exactly B1 and B2 | AC6, C3: `too_long` and the message names 120 and 121. AC2, C2: 120 minutes is still `available`. The whole suite passes |
+| Owner (assignee) | zeinetula | zeinetula |
+| Labels | enhancement | enhancement |
+| Status (board column or open / closed) | open | open |
+| Linked to | #21, and PR #22 | Related to #20, and PR #22 |
 
 ### 3.2 The board
 
 <!-- What evidence/issues.png shows: the board or the list, and where each issue is. Write below this line -->
+
+The issue list of my repository with the labels visible (no project board): #20 and #21 are both open, labelled `enhancement` and assigned to me. The third one, #1, is an old issue from September that has nothing to do with this week.
 
 ---
 
@@ -81,8 +101,8 @@ The test command and its **real** output on the baseline, before any change:
 
 | | |
 | --- | --- |
-| Branch name | |
-| Created from | |
+| Branch name | fix/duration-feedback |
+| Created from | `week-13` at the baseline d43cebd |
 
 ### 4.2 Its commits
 
@@ -90,22 +110,22 @@ One row per commit on the branch. The message is the one you wrote, copied.
 
 | Commit (short hash) | Message | Issue |
 | --- | --- | --- |
-| | | |
-| | | |
+| 4d3f17b | Explain the 120-minute limit for long requests (#20) | #20 |
+| 7af1dd9 | Add the C3 regression test for 121 minutes (#21) | #21 |
 
 ### 4.3 The changed files
 
 | File in `app/` | What changed | Issue |
 | --- | --- | --- |
-| | | |
-| | | |
+| `src/contract/messages.ts` | The `too_long` sentence says the entered duration, the limit and what to do | #20 |
+| `src/contract/contract.test.ts` | Three tests: C3 with 121 minutes, C3 with 300 minutes, C2 with 120 minutes | #21 |
 
 ### 4.4 The message, before and after
 
 | | Message for 11:30, 121 min |
 | --- | --- |
-| Before (baseline) | |
-| After (branch) | |
+| Before (baseline) | A booking can last at most 120 minutes. |
+| After (branch) | 121 minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less. |
 
 ---
 
@@ -118,13 +138,13 @@ One row per commit on the branch. The message is the one you wrote, copied.
 
 | ID | Input | Expected | Before: observed | After: observed | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| C1 | | | | | |
-| C2 | | | | | |
-| C3 | | | | | |
-| C4 | | | | | |
-| C5 | | | | | |
-| C6 | | | | | |
-| C7 | | | | | |
+| C1 | 11:30, 0 min | `invalid_time` | `invalid_time`: Enter a duration from 1 to 120 minutes, as a whole number. | `invalid_time`: Enter a duration from 1 to 120 minutes, as a whole number. | PASS |
+| C2 | 11:30, 120 min | `available` | `available`: Room A-101 is available 11:30-13:30. | `available`: Room A-101 is available 11:30-13:30. | PASS |
+| C3 | 11:30, 121 min | `too_long`, with the new message | `too_long`: A booking can last at most 120 minutes. | `too_long`: 121 minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less. | PASS |
+| C4 | 10:30, 60 min | `overlap` | `overlap`: Overlaps the booking B1 10:00-11:00. | `overlap`: Overlaps the booking B1 10:00-11:00. | PASS |
+| C5 | 11:30, 60 min, blocked = yes | `room_blocked` | `room_blocked`: Room A-101 is blocked. | `room_blocked`: Room A-101 is blocked. | PASS |
+| C6 | 13:00, 60 min | `available` | `available`: Room A-101 is available 13:00-14:00. | `available`: Room A-101 is available 13:00-14:00. | PASS |
+| C7 | after C1–C6, the bookings | `unchanged` | `unchanged`: B1 10:00-11:00, B2 14:00-15:00 | `unchanged`: B1 10:00-11:00, B2 14:00-15:00 | PASS |
 
 ### 5.2 The suite on the branch
 
@@ -132,15 +152,36 @@ The regression test (file and test name):
 
 <!-- e.g. src/request.test.ts, "C3: 121 minutes is too_long and says the limit". Write below this line -->
 
+`src/contract/contract.test.ts`, "C3: 121 minutes is too_long and says the limit". A second one, "C3: the message names the duration that was entered, not a fixed 121", uses 300 minutes. Both fail when the old message is put back; only the second fails when 121 is hard-coded.
+
 The test command and its **real** output on the branch:
 
 ```text
-(paste here)
+$ npm test
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v3.2.7 C:/Users/ayanz/se-practice/week-13/app
+
+ ✓ src/lib/availability.test.ts (3 tests) 4ms
+ ✓ src/booking.test.ts (27 tests) 9ms
+ ✓ src/contract/contract.test.ts (36 tests) 9ms
+ ✓ src/explain.test.ts (12 tests) 72ms
+ ✓ src/components/DecisionCard.test.tsx (2 tests) 6ms
+
+ Test Files  5 passed (5)
+      Tests  80 passed (80)
+   Start at  22:26:45
+   Duration  1.76s (transform 605ms, setup 0ms, collect 990ms, tests 100ms, environment 1ms, prepare 1.28s)
 ```
 
 ### 5.3 Before and after
 
 <!-- What evidence/before.png and evidence/after.png show. Write below this line -->
+
+The same page with 11:30, 121 minutes, now 09:00, not blocked. `before.png` is the baseline with the old sentence; `after.png` is the branch with the new one. Both show `reasonCode: too_long` and the bookings B1 and B2. C1–C7 were run on this page in headless Edge, by a script that typed the inputs and read the decision card.
 
 ---
 
@@ -148,15 +189,49 @@ The test command and its **real** output on the branch:
 
 | | |
 | --- | --- |
-| Pull request URL | |
-| Base ← compare | |
-| Title | |
-| Issues linked | |
+| Pull request URL | https://github.com/zeinetula/se-practice/pull/22 |
+| Base ← compare | `week-13` ← `fix/duration-feedback` |
+| Title | Explain the 120-minute limit for a 121-minute request |
+| Issues linked | #20, #21 |
 
 The description as it stands on GitHub, pasted:
 
 ```text
-(paste here)
+## Problem
+Issue #20, with its regression test in #21. For 11:30 and 121 minutes the page said only "A booking can last at most 120 minutes." It did not say what was entered or what to do, and no test pinned the message.
+
+## Changed files
+- `week-13/app/src/contract/messages.ts`: the `too_long` sentence now says the entered duration, the 120-minute limit and what to do (#20). Wording only: no rule, reason code or booking changes.
+- `week-13/app/src/contract/contract.test.ts`: three tests, C3 with 121 minutes, C3 with 300 minutes (the duration is not hard-coded) and C2 with 120 minutes (#21).
+
+## Test evidence
+`npm test`: 5 test files, 80 tests passed (77 on the baseline, plus 3 new). With the old message put back, both C3 tests fail.
+
+C1-C7 on the running page, baseline `d43cebd` and this branch. Every reason code is the same; only C3's message changes.
+
+| Case | Input | Before | After |
+| --- | --- | --- | --- |
+| C1 | 11:30, 0 min | invalid_time | invalid_time |
+| C2 | 11:30, 120 min | available | available |
+| C3 | 11:30, 121 min | too_long | too_long, new message |
+| C4 | 10:30, 60 min | overlap | overlap |
+| C5 | 11:30, 60 min, blocked | room_blocked | room_blocked |
+| C6 | 13:00, 60 min | available | available |
+| C7 | bookings after C1-C6 | B1 and B2 | B1 and B2 |
+
+Before:
+![before](https://github.com/zeinetula/se-practice/blob/week-13/week-13/evidence/before.png?raw=true)
+
+After:
+![after](https://github.com/zeinetula/se-practice/blob/week-13/week-13/evidence/after.png?raw=true)
+
+## Risks
+- The duration is computed as end minus start, not read from the input. They are equal for every `too_long` request, because a duration that is not a whole number is already `invalid_time`.
+- `messageFor` defaults start and end to 0, so a future `too_long` caller that leaves them out would show "0 minutes is too long". Today `checkAvailability` passes both.
+- The Explain panel still words `too_long` in its own older way ("at most 120 minutes long"). It is out of scope here.
+- This PR targets `week-13`, not the default branch, so #20 and #21 must be closed by hand after the merge.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 ```
 
 ---
@@ -167,7 +242,7 @@ The description as it stands on GitHub, pasted:
 
 | | |
 | --- | --- |
-| Reviewer (GitHub username) | |
+| Reviewer (GitHub username) | Hevilim |
 
 Copy each comment as written. **Changed:** what you changed in reply, or `no` and why.
 
@@ -184,7 +259,7 @@ Copy each comment as written. **Changed:** what you changed in reply, or `no` an
 
 | | |
 | --- | --- |
-| The pull request I reviewed (URL) | |
+| The pull request I reviewed (URL) | https://github.com/Hevilim/se-practice/pull/22 |
 
 | # | My comment | The author's answer | Changed |
 | --- | --- | --- | --- |
@@ -204,13 +279,28 @@ Copy each comment as written. **Changed:** what you changed in reply, or `no` an
 What you sent, exactly (and what you attached: the diff):
 
 ```text
-(paste here)
+Review this pull request diff in read-only mode: do not rewrite or modify any file. Review it three times, as three reviewers: a security reviewer (permissions, secrets, input risks), a performance reviewer (unnecessary work, regressions) and a test reviewer (missing cases, weak assertions). For each finding give the file and line, a severity (high, medium or low) and the evidence.
+
+[attached: week-13/evidence/fix.diff]
 ```
 
 The answer, unedited:
 
 ```text
-(paste here)
+Read-only review of fix.diff (2 files, +22 -1). No file was changed.
+
+SECURITY REVIEWER
+1. messages.ts line 34, low. The sentence now includes `end - start`, a value that comes from what the user typed. If it could hold text, this would be an injection path. Evidence: the diff shows the interpolation, but not how start and end are validated. Check the parser and how the message is rendered.
+No secrets, permissions or new dependencies in the diff.
+
+PERFORMANCE REVIEWER
+2. messages.ts line 27 (context, not changed by the diff), low. `span` is formatted on every call, also for `too_long`, which does not use it. Evidence: only the `available` case reads it. The change itself adds one subtraction, so there is no regression.
+
+TEST REVIEWER
+3. contract.test.ts line 109, low. The C2 test asserts only the reason code. Evidence: one expect on `reasonCode`. A broken `available` sentence for 120 minutes would pass it.
+4. contract.test.ts line 102, medium. The new tests use only 11:30. There is no case for a long request that ends exactly at 24:00, where `too_long` and `invalid_time` meet. Evidence: the three new tests all start at 11:30.
+
+The exact-string assertion in C3 (line 97) is strict: any rewording fails it. That is what issue #21 asks for.
 ```
 
 ### 8.2 The findings, classified
@@ -220,9 +310,10 @@ The answer, unedited:
 
 | Reviewer | Finding | File and line | Severity | Classification | What I checked |
 | --- | --- | --- | --- | --- | --- |
-| | | | | | |
-| | | | | | |
-| | | | | | |
+| security | The message now echoes a value that comes from the user, which could be an injection path | `src/contract/messages.ts` line 34 | low | unsupported | `parseDuration` turns anything that is not a plain number into NaN, and a probe with `<img src=x>` gave `invalid_time`, not the new message. Only an integer reaches line 34, and `DecisionCard` renders it as React text |
+| performance | `span` is built on every call, also for `too_long`, which does not use it | `src/contract/messages.ts` line 27 | low | confirmed | Read lines 26-42: only the `available` case uses `span`. It was there before this change, and it is two short string formats, so it stays |
+| tests | The C2 regression test checks only the reason code, not the sentence | `src/contract/contract.test.ts` line 109 | low | confirmed | Read the assertion: it compares `reasonCode` only. The T1 test pins the `available` sentence for 60 minutes, so the gap is small |
+| tests | No test for a long request that ends exactly at 24:00, where `too_long` meets `invalid_time` | `src/contract/contract.test.ts` line 102 | medium | confirmed | Searched the test file: there is no such case. A probe showed the code is right: 21:59 + 121 gives `too_long`, 22:00 + 121 gives `invalid_time` |
 
 ---
 
@@ -233,28 +324,45 @@ The answer, unedited:
 What you sent, exactly (the deck's prompt, then the file list and test command you gave it):
 
 ```text
-(paste here)
+Draft a bounded background-agent task for a 121-minute validation test. Use an isolated feature branch and fictional test data only. Allow only repository inspection, focused edits and local tests. Return a diff, test output and a reviewable PR description. Require human approval before merge; do not deploy.
+
+Project files: week-13/app/src/contract/messages.ts, week-13/app/src/contract/availability.ts, week-13/app/src/contract/validation.ts, week-13/app/src/contract/contract.test.ts
+Test command: npm test (in week-13/app)
 ```
 
 The answer, unedited:
 
 ```text
-(paste here)
+Background-agent task: pin the 121-minute validation message
+
+Goal. Add or tighten one regression test for a request at 11:30 lasting 121 minutes. It must assert the reason code too_long and a message that names the 120-minute limit and the entered 121 minutes.
+
+Setup. Create an isolated branch from week-13, for example agent/121-minute-test. Use only the fictional data: Room A-101, B1 10:00-11:00, B2 14:00-15:00, current time 09:00.
+
+Allowed. Inspect the repository. Edit week-13/app/src/contract/contract.test.ts, and messages.ts only if the test shows the message is wrong. Run npm ci and npm test in week-13/app.
+
+Not allowed. Deploying, merging, pushing to week-13 or main, reading secrets or .env files, changing booking rules, reason codes, bookings or dependencies, weakening existing tests.
+
+Stop when the tests pass, or after 30 minutes, or if the change needs a file outside the list. In that case report instead of widening the scope.
+
+Return. The diff, the complete npm test output before and after, and a PR description with Problem, Changed files, Test evidence and Risks.
+
+Approval. A human reviewer reads the PR and approves it before anyone merges. The agent does not approve or merge its own work.
 ```
 
 ### 9.2 My background-agent task
 
 | | |
 | --- | --- |
-| Goal (the issue) | |
-| Allowed files | |
-| Allowed commands | |
-| Runtime limit | |
-| Sandbox | |
-| Forbidden | |
-| Must return | |
-| Human approval | |
-| Rollback | |
+| Goal (the issue) | Issue #21: a regression test for 11:30 + 121 minutes (C3) that fails if the reason code `too_long` or the message changes |
+| Allowed files | Edit only `week-13/app/src/contract/contract.test.ts`. Read anything in `week-13/app/` |
+| Allowed commands | `npm ci`, `npm test`, `npm run typecheck`, `npm run lint`, `git status`, `git diff`, `git add` and `git commit` on its own branch, and `git push` of that branch only |
+| Runtime limit | 20 minutes, and at most 3 failed test runs; then stop and report |
+| Sandbox | A fresh clone in a container, on the branch `agent/issue-21-c3-test` from `week-13`. Network only for the npm registry and this repository. Fictional data only: Room A-101, B1, B2 |
+| Forbidden | Secrets, tokens and `.env` files; production access; any deployment; merging, or pushing to `week-13` or `main`; changes to booking rules, reason codes, bookings or dependencies; skipping or deleting a test |
+| Must return | The branch, the diff, the full test logs (`npm test` before and after) and a pull request into `week-13` with Problem, Changed files, Test evidence and Risks |
+| Human approval | zeinetula reads the diff, and Hevilim approves on GitHub before zeinetula merges. The agent never approves or merges |
+| Rollback | Before the merge: close the PR and delete the branch. After it: `git revert -m 1` of the merge commit on `week-13`, then run `npm test` again |
 
 ### 9.3 The merge gate
 
@@ -262,36 +370,42 @@ The answer, unedited:
 
 | Gate (deck slide 29) | Met | Evidence |
 | --- | --- | --- |
-| Issue is clear and linked to the PR | | |
-| Diff is focused; no secrets or unrelated changes | | |
-| Required tests pass and evidence is visible | | |
-| Reviewer questions are answered | | |
-| Human reviewer approves before merge | | |
+| Issue is clear and linked to the PR | yes | #20 and #21 have behaviour and acceptance criteria; PR #22 names both |
+| Diff is focused; no secrets or unrelated changes | yes | `evidence/fix.diff`: 2 files in `app/src/contract/`, +22 −1, no keys |
+| Required tests pass and evidence is visible | yes | 80 of 80 tests pass (5.2), C1–C7 7/7 with the same reason codes (5.1), both in the PR |
+| Reviewer questions are answered | no | No review has arrived on PR #22 yet |
+| Human reviewer approves before merge | no | No approval by Hevilim on PR #22 yet; the collaborator invitation is pending |
 
-**Decision:** MERGED / NO MERGE
+**Decision:** NO MERGE
 
 | | |
 | --- | --- |
 | Merge commit (if merged) | |
-| Blocker and next step (if NO MERGE) | |
+| Blocker and next step (if NO MERGE) | No review by Hevilim yet. Next step: Hevilim reviews PR #22, I answer every comment, then merge and close #20 and #21 |
 
 `git log --oneline --graph -n 12` on `week-13`, after the decision:
 
 ```text
-(paste here)
+$ git log --oneline --graph -n 12
+* 9c13e6c week-13: before and after screenshots, fix.diff
+* d43cebd week-13: baseline with README and .gitignore
+* 2fe5a01 Part 3
+* 6adae3b Part 2
+* 5814c43 Part 1
+* 1ab84ba Part 1
 ```
 
 ### 9.4 The evidence trace
 
 | | |
 | --- | --- |
-| Issue IDs | |
-| Branch | |
-| Commit IDs | |
-| Pull request | |
-| Reviewer | |
-| Test result | |
-| Final merge status | |
+| Issue IDs | #20, #21 |
+| Branch | fix/duration-feedback |
+| Commit IDs | 4d3f17b, 7af1dd9 |
+| Pull request | #22 |
+| Reviewer | Hevilim (review pending) |
+| Test result | 80/80 tests, C1–C7 7/7 PASS |
+| Final merge status | NO MERGE: PR #22 is open, waiting for the review |
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
@@ -299,7 +413,9 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| L7 | Hevilim has not reviewed PR #22 yet |
+| L8 | My review of the Hevilim PR is not posted yet |
+| L13 | The reflection is mine to write, without the assistant |
 
 ---
 

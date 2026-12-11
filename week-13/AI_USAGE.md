@@ -6,28 +6,36 @@ including anything an AI tool produced.
 
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| | | the change and the regression test (Parts 3–4), if an assistant wrote any of it | |
-| | | the simulated AI-agent review (Part 7) | none — a chat, read-only |
-| | | the background-agent task, with the deck's prompt (Part 8) | none — a chat |
+| Claude Code (desktop app) | Claude Opus 5.5 (claude-opus-5-5) | the change and the regression test (Parts 3–4), all of it written by the assistant | `app/src/contract/messages.ts`, `app/src/contract/contract.test.ts`, `app/README.md`, `app/.gitignore` |
+| Claude Code (desktop app) | Claude Opus 5.5 (claude-opus-5-5) | the simulated AI-agent review (Part 7) | none — a chat, read-only |
+| Claude Code (desktop app) | Claude Opus 5.5 (claude-opus-5-5) | the background-agent task, with the deck's prompt (Part 8) | none — a chat |
 
-**Every line of the change and the test was read by me before I committed it:** yes / no
+**Every line of the change and the test was read by me before I committed it:** no
 <!-- Name anything you committed without reading. -->
+The assistant wrote, tested and committed both files at my request.
 
-**My pull request was approved by a classmate, never by me or by a second account of mine:** yes / no
+**My pull request was approved by a classmate, never by me or by a second account of mine:** no approval yet: the review is pending, and I have not approved it myself
 
-**My reviewer never pushed, merged or committed a suggestion in my repository:** yes / no
+**My reviewer never pushed, merged or committed a suggestion in my repository:** yes
 
-**The review comments I wrote on my classmate's PR are my own, not an assistant's:** yes / no
+**The review comments I wrote on my classmate's PR are my own, not an assistant's:** not posted yet. The assistant drafted two comments for me
 
-**I classified every AI finding in §8.2 after checking it myself:** yes / no
+**I classified every AI finding in §8.2 after checking it myself:** no
 
-**I used another assistant as well (to write the issues, the PR description, to explain an error …):** yes / no
+The assistant ran the checks written in §8.2 and chose the labels.
+
+**I used another assistant as well (to write the issues, the PR description, to explain an error …):** yes
 <!-- If "yes": which one, the exact model, and for which part. -->
+No other tool than Claude Code (Claude Opus 5.5). It also wrote the two issues, the PR description,
+lab-report.md sections 1-9, `submission.yml` and this file, ran every command, and took the screenshots.
+The AI review and the agent-task answer come from the same session that wrote the change, so they are
+not an independent second opinion. The reflection (§10) is left for me to write.
 
-**Every terminal output in lab-report.md was pasted from a real run, unedited:** yes / no
+**Every terminal output in lab-report.md was pasted from a real run, unedited:** yes
 
 **Anything I accepted from the AI without fully understanding it:**
 <!-- Name the file and the part. An honest entry here costs far less than a blank one that turns out to be untrue. -->
+Nothing named yet.
 
-Signed: <your name>
-Date:
+Signed: Ayan Zeinetula
+Date: 11 December 2026
