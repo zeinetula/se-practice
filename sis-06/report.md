@@ -31,6 +31,24 @@ grader find your answers by them. You can add rows to any table, but never remov
 <!-- 150-250 words: who uses it, what problem it solves, what the feature does, what is in scope
      and what is out of scope. Write below this line -->
 
+**User.** The volunteer at the desk of a small student cinema club. The club shows one film a week in
+a room with 12 seats, and the volunteer writes down who is coming.
+
+**Problem.** The list is kept in a chat, so the same person is written down twice, somebody asks for
+more seats than are left, and nobody notices until the screening starts.
+
+**Feature.** Reserve 1 to 4 seats for one screening. The volunteer types a name and a number of
+seats and presses *Reserve*. The page either saves the reservation and shows how many seats are
+left, or says exactly why it did not and changes nothing. The current list is always visible.
+
+**In scope.** One screening, 12 seats, two sample reservations, validation of both fields, one
+reservation per name, the capacity check, a clear message when the saved list cannot be read, and a
+button that restores the sample data so that every test starts from the same state.
+
+**Out of scope.** Several screenings, choosing a particular seat, cancelling or changing a
+reservation, sign-in, payments, e-mail, and several desks working at the same moment. All names are
+fictional, and no contact details are collected.
+
 ### 2.2 Acceptance criteria
 
 Four to six, AC1–AC6. **Kind:** `normal`, `invalid input` or `failure`. At least one `invalid input`
@@ -38,27 +56,30 @@ and one `failure`.
 
 | ID | Observable criterion | Kind | How I check it |
 | --- | --- | --- | --- |
-| AC1 | | | |
-| AC2 | | | |
-| AC3 | | | |
-| AC4 | | | |
+| AC1 | A valid name and 1 to 4 seats, when enough are left, shows *Reserved N seats for NAME. M seats left.*, adds one row to the list and lowers the seats-left number by N | normal | T1, T2, T3 |
+| AC2 | A name shorter than 2 or longer than 40 characters shows *Enter a name of 2 to 40 characters.* and the list does not change | invalid input | T6 |
+| AC3 | Seats that are not a whole number from 1 to 4 (0, 5, 2.5, text, empty) show *Choose a whole number of seats from 1 to 4.* and the list does not change | invalid input | T4, T5, T7 |
+| AC4 | A second request under the same name, in any letter case, shows *NAME already has a reservation. Nothing was changed.* and the list does not change | normal | T8, T9 |
+| AC5 | A request for more seats than are left shows *Only M seats left. Nothing was saved.* and the list does not change | failure | T10 |
+| AC6 | When the saved list is damaged, *Reserve* shows *The seat list cannot be read. Nothing was saved.*, seats left shows *unknown*, and the damaged data is not overwritten | failure | T11 |
 
 ### 2.3 Feature contract
 
 | Part | Specification |
 | --- | --- |
-| Inputs (types, allowed ranges) | |
-| Outputs | |
-| Rules | |
-| Error feedback | |
+| Inputs (types, allowed ranges) | `name`: text, 2 to 40 characters after outer spaces are trimmed and inner runs of spaces become one. `seats`: typed text that, trimmed, is exactly one of `1`, `2`, `3`, `4` |
+| Outputs | a result code (`reserved`, `invalid_name`, `invalid_seats`, `storage_error`, `duplicate`, `not_enough_seats`), a message, the seats-left number, the reservation list |
+| Rules | Checked in this order, the first that fails wins: 1 name valid; 2 seats valid; 3 saved list readable; 4 no reservation under the same name (letter case ignored); 5 seats <= seats left. Then save. Capacity 12; seats left = 12 - the sum of the list. Sample list: Aruzhan 4, Daniyar 3, so 5 are left |
+| Error feedback | `invalid_name`: *Enter a name of 2 to 40 characters.* `invalid_seats`: *Choose a whole number of seats from 1 to 4.* `storage_error`: *The seat list cannot be read. Nothing was saved.* `duplicate`: *NAME already has a reservation. Nothing was changed.* `not_enough_seats`: *Only M seats left. Nothing was saved.* (*Only 1 seat left.* for one) |
 
 Example data, at least three rows:
 
 | # | Input | Expected result |
 | --- | --- | --- |
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 1 | sample data; `Timur`, `2` | `reserved`: *Reserved 2 seats for Timur. 3 seats left.* |
+| 2 | sample data; `Timur`, `5` | `invalid_seats`: *Choose a whole number of seats from 1 to 4.*; still 5 left |
+| 3 | sample data; `aruzhan`, `1` | `duplicate`: *aruzhan already has a reservation. Nothing was changed.*; still 5 left |
+| 4 | Timur has 4, so 1 is left; `Aliya`, `2` | `not_enough_seats`: *Only 1 seat left. Nothing was saved.* |
 
 ---
 
@@ -143,14 +164,19 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 
 | ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | | |
-| T2 | | | | | | | |
-| T3 | | | | | | | |
-| T4 | | | | | | | |
-| T5 | | | | | | | |
-| T6 | | | | | | | |
-| T7 | | | | | | | |
-| T8 | | | | | | | |
+| T1 | normal | `Timur`, `2` | `reserved`: *Reserved 2 seats for Timur. 3 seats left.*; Timur is in the list | | | | |
+| T2 | boundary | `Timur`, `1` (first allowed) | `reserved`: *Reserved 1 seat for Timur. 4 seats left.* | | | | |
+| T3 | boundary | `Timur`, `4` (last allowed) | `reserved`: *Reserved 4 seats for Timur. 1 seat left.* | | | | |
+| T4 | boundary | `Timur`, `0`, then `Timur`, `5` (one past each edge) | both `invalid_seats`: *Choose a whole number of seats from 1 to 4.*; 5 left, list unchanged | | | | |
+| T5 | invalid | `Timur`, `2.5` | `invalid_seats`, same message; 5 left | | | | |
+| T6 | invalid | name of three spaces, `2` | `invalid_name`: *Enter a name of 2 to 40 characters.*; 5 left | | | | |
+| T7 | invalid | `Timur`, `two` | `invalid_seats`, same message; 5 left | | | | |
+| T8 | repeated | `Timur`, `2`, submitted twice, one after the other | first `reserved`, 3 left; second `duplicate`: *Timur already has a reservation. Nothing was changed.*; still 3 left, one Timur row | | | | |
+| T9 | repeated | `Timur`, `2`, then ` TIMUR `, `1` | second `duplicate`: *TIMUR already has a reservation. Nothing was changed.*; still 3 left | | | | |
+| T10 | error | `Timur`, `4`, then `Aliya`, `2` | second `not_enough_seats`: *Only 1 seat left. Nothing was saved.*; 1 left, no Aliya row | | | | |
+| T11 | error | saved list replaced with the damaged text `[{"name":`, then `Timur`, `2` | `storage_error`: *The seat list cannot be read. Nothing was saved.*; seats left *unknown*; the damaged text is still there | | | | |
+
+Every case starts from the sample data (Aruzhan 4, Daniyar 3, so 5 left) and uses the *Reserve* button.
 
 ---
 
