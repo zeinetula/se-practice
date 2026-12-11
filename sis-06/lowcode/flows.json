@@ -1,0 +1,1009 @@
+[
+    {
+        "id": "f1",
+        "type": "tab",
+        "label": "Cinema Club Seat Desk",
+        "disabled": false,
+        "info": "Reserve 1 to 4 seats for one screening. Contract: sis-06/report.md, section 2.3."
+    },
+    {
+        "id": "ui",
+        "type": "ui-base",
+        "name": "Cinema Club",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "none",
+        "titleBarStyle": "default"
+    },
+    {
+        "id": "th",
+        "type": "ui-theme",
+        "name": "Cinema",
+        "colors": {
+            "surface": "#8a1c2b",
+            "primary": "#8a1c2b",
+            "bgPage": "#f6f4f1",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d1d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "8px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "pg",
+        "type": "ui-page",
+        "name": "Cinema Club Seat Desk",
+        "ui": "ui",
+        "path": "/seats",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "th",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "g1",
+        "type": "ui-group",
+        "name": "Friday screening, 12 seats",
+        "page": "pg",
+        "width": "6",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "g2",
+        "type": "ui-group",
+        "name": "Reservations",
+        "page": "pg",
+        "width": "6",
+        "height": "1",
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "form",
+        "type": "ui-form",
+        "z": "f1",
+        "name": "Reserve form",
+        "group": "g1",
+        "label": "",
+        "order": 1,
+        "options": [
+            {
+                "label": "Name (2 to 40 characters)",
+                "key": "name",
+                "type": "text",
+                "required": false,
+                "rows": null
+            },
+            {
+                "label": "Seats (1 to 4)",
+                "key": "seats",
+                "type": "text",
+                "required": false,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "name": "",
+            "seats": ""
+        },
+        "payload": "",
+        "submit": "Reserve",
+        "cancel": "",
+        "resetOnSubmit": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "passthru": false,
+        "dropdownOptions": [],
+        "width": 0,
+        "height": 0,
+        "className": "",
+        "x": 110,
+        "y": 80,
+        "wires": [
+            [
+                "inp"
+            ]
+        ]
+    },
+    {
+        "id": "inp",
+        "type": "change",
+        "z": "f1",
+        "name": "Clean the inputs",
+        "rules": [
+            {
+                "t": "set",
+                "p": "request.name",
+                "pt": "msg",
+                "to": "payload.name ? $trim(payload.name) : \"\"",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "request.shown",
+                "pt": "msg",
+                "to": "$replace($replace(request.name, \"&\", \"&amp;\"), \"<\", \"&lt;\")",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "request.seats",
+                "pt": "msg",
+                "to": "payload.seats ? $trim(payload.seats) : \"\"",
+                "tot": "jsonata"
+            }
+        ],
+        "x": 290,
+        "y": 80,
+        "wires": [
+            [
+                "vname"
+            ]
+        ]
+    },
+    {
+        "id": "vname",
+        "type": "switch",
+        "z": "f1",
+        "name": "Name 2 to 40 characters?",
+        "property": "request.name",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "regex",
+                "v": "^.{2,40}$",
+                "vt": "str",
+                "case": false
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "x": 500,
+        "y": 80,
+        "wires": [
+            [
+                "vseats"
+            ],
+            [
+                "e_name"
+            ]
+        ]
+    },
+    {
+        "id": "vseats",
+        "type": "switch",
+        "z": "f1",
+        "name": "Seats 1, 2, 3 or 4?",
+        "property": "request.seats",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "regex",
+                "v": "^[1-4]$",
+                "vt": "str",
+                "case": false
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "x": 730,
+        "y": 80,
+        "wires": [
+            [
+                "read"
+            ],
+            [
+                "e_seats"
+            ]
+        ]
+    },
+    {
+        "id": "e_name",
+        "type": "change",
+        "z": "f1",
+        "name": "invalid_name",
+        "rules": [
+            {
+                "t": "set",
+                "p": "code",
+                "pt": "msg",
+                "to": "invalid_name",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "message",
+                "pt": "msg",
+                "to": "Enter a name of 2 to 40 characters.",
+                "tot": "str"
+            }
+        ],
+        "x": 980,
+        "y": 120,
+        "wires": [
+            [
+                "txt",
+                "refresh"
+            ]
+        ]
+    },
+    {
+        "id": "e_seats",
+        "type": "change",
+        "z": "f1",
+        "name": "invalid_seats",
+        "rules": [
+            {
+                "t": "set",
+                "p": "code",
+                "pt": "msg",
+                "to": "invalid_seats",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "message",
+                "pt": "msg",
+                "to": "Choose a whole number of seats from 1 to 4.",
+                "tot": "str"
+            }
+        ],
+        "x": 980,
+        "y": 180,
+        "wires": [
+            [
+                "txt",
+                "refresh"
+            ]
+        ]
+    },
+    {
+        "id": "read",
+        "type": "file in",
+        "z": "f1",
+        "name": "Read the saved list",
+        "filename": "reservations.json",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 120,
+        "y": 260,
+        "wires": [
+            [
+                "parse"
+            ]
+        ]
+    },
+    {
+        "id": "parse",
+        "type": "json",
+        "z": "f1",
+        "name": "Text to list",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 290,
+        "y": 260,
+        "wires": [
+            [
+                "valid1"
+            ]
+        ]
+    },
+    {
+        "id": "valid1",
+        "type": "switch",
+        "z": "f1",
+        "name": "Is it a valid list?",
+        "property": "$type(payload) = \"array\" and $count(payload[$type(name) = \"string\" and seats in [1,2,3,4]]) = $count(payload)",
+        "propertyType": "jsonata",
+        "rules": [
+            {
+                "t": "true"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "x": 300,
+        "y": 340,
+        "wires": [
+            [
+                "calc"
+            ],
+            [
+                "e_sto"
+            ]
+        ]
+    },
+    {
+        "id": "calc",
+        "type": "change",
+        "z": "f1",
+        "name": "Seats left, same name?",
+        "rules": [
+            {
+                "t": "set",
+                "p": "left",
+                "pt": "msg",
+                "to": "12 - $sum($append([0], payload.seats))",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "taken",
+                "pt": "msg",
+                "to": "$count(payload[$lowercase(name) = $lowercase($$.request.name)]) > 0",
+                "tot": "jsonata"
+            }
+        ],
+        "x": 510,
+        "y": 260,
+        "wires": [
+            [
+                "dup"
+            ]
+        ]
+    },
+    {
+        "id": "dup",
+        "type": "switch",
+        "z": "f1",
+        "name": "Already in the list?",
+        "property": "taken",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "true"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "x": 730,
+        "y": 260,
+        "wires": [
+            [
+                "e_dup"
+            ],
+            [
+                "cap"
+            ]
+        ]
+    },
+    {
+        "id": "cap",
+        "type": "switch",
+        "z": "f1",
+        "name": "Enough seats left?",
+        "property": "$number(request.seats) <= left",
+        "propertyType": "jsonata",
+        "rules": [
+            {
+                "t": "true"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "x": 730,
+        "y": 340,
+        "wires": [
+            [
+                "add"
+            ],
+            [
+                "e_cap"
+            ]
+        ]
+    },
+    {
+        "id": "e_dup",
+        "type": "change",
+        "z": "f1",
+        "name": "duplicate",
+        "rules": [
+            {
+                "t": "set",
+                "p": "code",
+                "pt": "msg",
+                "to": "duplicate",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "message",
+                "pt": "msg",
+                "to": "request.shown & \" already has a reservation. Nothing was changed.\"",
+                "tot": "jsonata"
+            }
+        ],
+        "x": 980,
+        "y": 240,
+        "wires": [
+            [
+                "txt",
+                "refresh"
+            ]
+        ]
+    },
+    {
+        "id": "e_cap",
+        "type": "change",
+        "z": "f1",
+        "name": "not_enough_seats",
+        "rules": [
+            {
+                "t": "set",
+                "p": "code",
+                "pt": "msg",
+                "to": "not_enough_seats",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "message",
+                "pt": "msg",
+                "to": "\"Only \" & left & (left = 1 ? \" seat\" : \" seats\") & \" left. Nothing was saved.\"",
+                "tot": "jsonata"
+            }
+        ],
+        "x": 980,
+        "y": 300,
+        "wires": [
+            [
+                "txt",
+                "refresh"
+            ]
+        ]
+    },
+    {
+        "id": "add",
+        "type": "change",
+        "z": "f1",
+        "name": "Add the reservation",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "$append(payload, [{\"name\": request.name, \"seats\": $number(request.seats)}])",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "left",
+                "pt": "msg",
+                "to": "left - $number(request.seats)",
+                "tot": "jsonata"
+            }
+        ],
+        "x": 140,
+        "y": 420,
+        "wires": [
+            [
+                "str"
+            ]
+        ]
+    },
+    {
+        "id": "str",
+        "type": "json",
+        "z": "f1",
+        "name": "List to text",
+        "property": "payload",
+        "action": "str",
+        "pretty": false,
+        "x": 340,
+        "y": 420,
+        "wires": [
+            [
+                "write"
+            ]
+        ]
+    },
+    {
+        "id": "write",
+        "type": "file",
+        "z": "f1",
+        "name": "Save the list",
+        "filename": "reservations.json",
+        "filenameType": "str",
+        "appendNewline": false,
+        "createDir": false,
+        "overwriteFile": "true",
+        "encoding": "none",
+        "x": 520,
+        "y": 420,
+        "wires": [
+            [
+                "ok"
+            ]
+        ]
+    },
+    {
+        "id": "ok",
+        "type": "change",
+        "z": "f1",
+        "name": "reserved",
+        "rules": [
+            {
+                "t": "set",
+                "p": "code",
+                "pt": "msg",
+                "to": "reserved",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "message",
+                "pt": "msg",
+                "to": "\"Reserved \" & request.seats & (request.seats = \"1\" ? \" seat\" : \" seats\") & \" for \" & request.shown & \". \" & left & (left = 1 ? \" seat\" : \" seats\") & \" left.\"",
+                "tot": "jsonata"
+            }
+        ],
+        "x": 980,
+        "y": 420,
+        "wires": [
+            [
+                "txt",
+                "refresh"
+            ]
+        ]
+    },
+    {
+        "id": "c1",
+        "type": "catch",
+        "z": "f1",
+        "name": "List cannot be read",
+        "scope": [
+            "read",
+            "parse",
+            "valid1",
+            "calc",
+            "add",
+            "str",
+            "write"
+        ],
+        "uncaught": false,
+        "x": 730,
+        "y": 480,
+        "wires": [
+            [
+                "e_sto"
+            ]
+        ]
+    },
+    {
+        "id": "e_sto",
+        "type": "change",
+        "z": "f1",
+        "name": "storage_error",
+        "rules": [
+            {
+                "t": "set",
+                "p": "code",
+                "pt": "msg",
+                "to": "storage_error",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "message",
+                "pt": "msg",
+                "to": "The seat list cannot be read. Nothing was saved.",
+                "tot": "str"
+            }
+        ],
+        "x": 980,
+        "y": 480,
+        "wires": [
+            [
+                "txt",
+                "refresh"
+            ]
+        ]
+    },
+    {
+        "id": "txt",
+        "type": "ui-text",
+        "z": "f1",
+        "name": "Result message",
+        "group": "g1",
+        "order": 3,
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#1f2328",
+        "wrapText": true,
+        "value": "message",
+        "valueType": "msg",
+        "width": 0,
+        "height": 0,
+        "className": "",
+        "x": 1200,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "refresh",
+        "type": "file in",
+        "z": "f1",
+        "name": "Read the list again",
+        "filename": "reservations.json",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 130,
+        "y": 580,
+        "wires": [
+            [
+                "parse2"
+            ]
+        ]
+    },
+    {
+        "id": "parse2",
+        "type": "json",
+        "z": "f1",
+        "name": "Text to list",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 320,
+        "y": 580,
+        "wires": [
+            [
+                "valid2"
+            ]
+        ]
+    },
+    {
+        "id": "valid2",
+        "type": "switch",
+        "z": "f1",
+        "name": "Is it a valid list?",
+        "property": "$type(payload) = \"array\" and $count(payload[$type(name) = \"string\" and seats in [1,2,3,4]]) = $count(payload)",
+        "propertyType": "jsonata",
+        "rules": [
+            {
+                "t": "true"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "x": 500,
+        "y": 580,
+        "wires": [
+            [
+                "left2"
+            ],
+            [
+                "unk"
+            ]
+        ]
+    },
+    {
+        "id": "left2",
+        "type": "change",
+        "z": "f1",
+        "name": "Seats left",
+        "rules": [
+            {
+                "t": "set",
+                "p": "left",
+                "pt": "msg",
+                "to": "12 - $sum($append([0], payload.seats))",
+                "tot": "jsonata"
+            }
+        ],
+        "x": 680,
+        "y": 580,
+        "wires": [
+            [
+                "t_left",
+                "t_list"
+            ]
+        ]
+    },
+    {
+        "id": "c2",
+        "type": "catch",
+        "z": "f1",
+        "name": "List cannot be read",
+        "scope": [
+            "refresh",
+            "parse2",
+            "valid2",
+            "left2"
+        ],
+        "uncaught": false,
+        "x": 310,
+        "y": 640,
+        "wires": [
+            [
+                "unk"
+            ]
+        ]
+    },
+    {
+        "id": "unk",
+        "type": "change",
+        "z": "f1",
+        "name": "Seats left unknown",
+        "rules": [
+            {
+                "t": "set",
+                "p": "left",
+                "pt": "msg",
+                "to": "unknown",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "[]",
+                "tot": "json"
+            }
+        ],
+        "x": 510,
+        "y": 640,
+        "wires": [
+            [
+                "t_left",
+                "t_list"
+            ]
+        ]
+    },
+    {
+        "id": "t_left",
+        "type": "ui-text",
+        "z": "f1",
+        "name": "Seats left",
+        "group": "g2",
+        "order": 1,
+        "label": "Seats left",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#1f2328",
+        "wrapText": true,
+        "value": "left",
+        "valueType": "msg",
+        "width": 0,
+        "height": 0,
+        "className": "",
+        "x": 900,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "t_list",
+        "type": "ui-table",
+        "z": "f1",
+        "name": "Reservation list",
+        "group": "g2",
+        "label": "",
+        "order": 2,
+        "maxrows": 0,
+        "passthru": false,
+        "autocols": false,
+        "showSearch": false,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [
+            {
+                "title": "Name",
+                "key": "name",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            },
+            {
+                "title": "Seats",
+                "key": "seats",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "end"
+            }
+        ],
+        "mobileBreakpoint": "none",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "width": 0,
+        "height": 0,
+        "className": "",
+        "x": 910,
+        "y": 640,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "btn",
+        "type": "ui-button",
+        "z": "f1",
+        "name": "Restore sample data",
+        "group": "g1",
+        "label": "Restore sample data",
+        "order": 2,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "[{\"name\":\"Aruzhan\",\"seats\":4},{\"name\":\"Daniyar\",\"seats\":3}]",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "#59636e",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "width": 0,
+        "height": 0,
+        "className": "",
+        "x": 140,
+        "y": 720,
+        "wires": [
+            [
+                "save0"
+            ]
+        ]
+    },
+    {
+        "id": "save0",
+        "type": "file",
+        "z": "f1",
+        "name": "Save the sample list",
+        "filename": "reservations.json",
+        "filenameType": "str",
+        "appendNewline": false,
+        "createDir": false,
+        "overwriteFile": "true",
+        "encoding": "none",
+        "x": 350,
+        "y": 720,
+        "wires": [
+            [
+                "rst"
+            ]
+        ]
+    },
+    {
+        "id": "rst",
+        "type": "change",
+        "z": "f1",
+        "name": "Sample data restored",
+        "rules": [
+            {
+                "t": "set",
+                "p": "message",
+                "pt": "msg",
+                "to": "Sample data restored.",
+                "tot": "str"
+            }
+        ],
+        "x": 570,
+        "y": 720,
+        "wires": [
+            [
+                "txt",
+                "refresh"
+            ]
+        ]
+    },
+    {
+        "id": "start",
+        "type": "inject",
+        "z": "f1",
+        "name": "Show the list at start",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 780,
+        "wires": [
+            [
+                "refresh"
+            ]
+        ]
+    }
+]

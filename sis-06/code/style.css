@@ -1,0 +1,19 @@
+:root { --ink: #1f2328; --muted: #59636e; --line: #d1d9e0; --accent: #8a1c2b; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f6f4f1; color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 30rem; margin: 2rem auto; padding: 1.5rem; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+h1 { margin: 0; font-size: 1.5rem; }
+.show { margin: .25rem 0 1.5rem; }
+label { display: block; font-weight: 600; }
+input { width: 100%; padding: .5rem .6rem; font: inherit; border: 1px solid #818b98; border-radius: 4px; }
+.hint { margin: .2rem 0 1rem; color: var(--muted); font-size: .875rem; }
+button { padding: .55rem 1rem; font: inherit; border: 1px solid var(--accent); border-radius: 4px; background: var(--accent); color: #fff; cursor: pointer; }
+button.plain { background: #fff; color: var(--accent); }
+:focus-visible { outline: 3px solid #0969da; outline-offset: 2px; }
+#result { min-height: 3rem; margin: 1rem 0; padding: .6rem .8rem; border-left: 4px solid var(--line); background: #f6f8fa; overflow-wrap: anywhere; }
+#result[data-code] { border-color: #bc4c00; }
+#result[data-code="reserved"] { border-color: #1a7f37; }
+table { width: 100%; border-collapse: collapse; }
+caption { text-align: left; font-weight: 600; }
+th, td { padding: .4rem 0; border-bottom: 1px solid var(--line); text-align: left; overflow-wrap: anywhere; }
+th:last-child, td:last-child { width: 4rem; text-align: right; }

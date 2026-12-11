@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cinema Club Seat Desk</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Cinema Club Seat Desk</h1>
+    <p class="show">Friday screening, 12 seats. <strong><span id="left"></span></strong> left.</p>
+
+    <form id="form" novalidate autocomplete="off">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" aria-describedby="name-hint">
+      <p class="hint" id="name-hint">2 to 40 characters</p>
+
+      <label for="seats">Seats</label>
+      <input id="seats" name="seats" type="text" inputmode="numeric" aria-describedby="seats-hint">
+      <p class="hint" id="seats-hint">1 to 4</p>
+
+      <button type="submit">Reserve</button>
+      <button type="button" id="reset" class="plain">Restore sample data</button>
+    </form>
+
+    <p id="result" role="status"></p>
+
+    <table>
+      <caption>Reservations</caption>
+      <thead><tr><th scope="col">Name</th><th scope="col">Seats</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
