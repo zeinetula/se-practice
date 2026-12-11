@@ -305,9 +305,9 @@ evidence names a file in `code/` or a test case (T1…).
 | --- | --- | --- | --- | --- | --- |
 | 1 | Saved rows are never checked, only that the text is an array | failure handling | Put four damaged lists into `localStorage` and pressed *Reserve* | confirmed | `code/store.js`: `[null]` gave a page error and no message; seats `"4"` gave *-30 left*; seats `-100` gave *110 left*. `evidence/findings-before.txt` |
 | 2 | Blocked or full storage is not handled | failure handling | Replaced `setItem` and `getItem` in Chrome with versions that throw | confirmed | `code/main.js`: an uncaught `QuotaExceededError` / `SecurityError`, and the page showed no message at all. `evidence/findings-before.txt` |
-| 3 | `01` and `0003` are accepted as seats | correctness | Typed them on the page | confirmed | `code/validate.js:12`: *Reserved 1 seat for Timur*; the contract allows only `1`, `2`, `3`, `4` |
+| 3 | `01` and `0003` are accepted as seats | correctness | Entered them on the page | confirmed | `code/validate.js:12`: *Reserved 1 seat for Timur*; the contract allows only `1`, `2`, `3`, `4` |
 | 4 | *Restore sample data* overwrites the list without asking, damaged or not | failure handling | Read 2.1 and AC6 again | unsupported | The behaviour is real but not a defect: 2.1 asks for this button to reset the tests, and AC6 speaks about *Reserve*. The claim "the contract never mentions it" comes from the prompt, which said that only 2.3 was filled in although 2.1 and 2.2 were too |
-| 5 | The name length counts UTF-16 units, not characters | correctness | Typed one emoji as the name | confirmed | `code/validate.js:6`: one emoji was accepted although it is one character. Not fixed: no real name is affected |
+| 5 | The name length counts UTF-16 units, not characters | correctness | Entered one emoji as the name | confirmed | `code/validate.js:6`: one emoji was accepted although it is one character. Not fixed: no real name is affected |
 | 6 | The tests use their own copy of the order of steps and never run `main.js` | testing | In a copy, deleted the `save` call from `main.js` and ran `node --test` | confirmed | `code/rules.test.js`: still 13 of 13 passed with saving removed. Only the page run (T1, T8) would notice |
 | 7 | No test for names of 40 and 41 characters, `01`, or valid JSON of the wrong shape | testing | Read the list of tests; tried the inputs on the page | confirmed | `code/rules.test.js` had none of them. 40 and 41 behave correctly on the page; the other two were findings 3 and 1. Nine tests were added with the fixes, the name lengths still have none |
 | 8 | Refusals return only a code, so seats left is missing from the result | maintainability | Opened `main.js`; looked at T4 and T6 on the page | unsupported | `refresh()` runs after every press, so the page always shows seats left and the list (T4, T6: *5*). "Only undefined seats left" cannot appear: `decide` always returns `left` with that code |
@@ -381,16 +381,12 @@ on the page, before:
 #1 saved [{}] -> "" | left: "NaN" | rows: 1 | page errors: Cannot read properties of undefined (reading 'toLowerCase') | saved after: [{}]
 #1 saved [{"name":"Aigerim","seats":"4"}] -> "Reserved 2 seats for Timur. 6 seats left." | left: "-30" | rows: 2 | page errors: none | saved after: [{"name":"Aigerim","seats":"4"},{"name":"Timur","seats":2}]
 #1 saved [{"name":"Aigerim","seats":-100}] -> "Reserved 2 seats for Timur. 110 seats left." | left: "110" | rows: 2 | page errors: none | saved after: [{"name":"Aigerim","seats":-100},{"name":"Timur","seats":2}]
-#10 tab 1 -> "Reserved 4 seats for Timur. 1 seat left." | left: "1" | rows: 3
-#10 tab 2 without reload -> "" | left: "5" | rows: 2
 
 on the page, after:
 #1 saved [null] -> "The seat list cannot be read. Nothing was saved." | left: "unknown" | rows: 0 | page errors: none | saved after: [null]
 #1 saved [{}] -> "The seat list cannot be read. Nothing was saved." | left: "unknown" | rows: 0 | page errors: none | saved after: [{}]
 #1 saved [{"name":"Aigerim","seats":"4"}] -> "The seat list cannot be read. Nothing was saved." | left: "unknown" | rows: 0 | page errors: none | saved after: [{"name":"Aigerim","seats":"4"}]
 #1 saved [{"name":"Aigerim","seats":-100}] -> "The seat list cannot be read. Nothing was saved." | left: "unknown" | rows: 0 | page errors: none | saved after: [{"name":"Aigerim","seats":-100}]
-#10 tab 1 -> "Reserved 4 seats for Timur. 1 seat left." | left: "1" | rows: 3
-#10 tab 2 without reload -> "" | left: "5" | rows: 2
 ```
 
 ### 6.4 The second fix
