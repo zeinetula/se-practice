@@ -1,0 +1,35 @@
+T1 name="Timur" seats="2" -> Reserved 2 seats for Timur. 3 seats left. | left: 3 | list: Aruzhan 4, Daniyar 3, Timur 2
+T2 name="Timur" seats="1" -> Reserved 1 seat for Timur. 4 seats left. | left: 4 | list: Aruzhan 4, Daniyar 3, Timur 1
+T3 name="Timur" seats="4" -> Reserved 4 seats for Timur. 1 seat left. | left: 1 | list: Aruzhan 4, Daniyar 3, Timur 4
+T4 name="Timur" seats="0" -> Choose a whole number of seats from 1 to 4. | left: 5 | list: Aruzhan 4, Daniyar 3
+T4 name="Timur" seats="5" -> Choose a whole number of seats from 1 to 4. | left: 5 | list: Aruzhan 4, Daniyar 3
+T5 name="Timur" seats="2.5" -> Choose a whole number of seats from 1 to 4. | left: 5 | list: Aruzhan 4, Daniyar 3
+T6 name="   " seats="2" -> Enter a name of 2 to 40 characters. | left: 5 | list: Aruzhan 4, Daniyar 3
+T7 name="Timur" seats="two" -> Choose a whole number of seats from 1 to 4. | left: 5 | list: Aruzhan 4, Daniyar 3
+T8 name="Timur" seats="2" -> Reserved 2 seats for Timur. 3 seats left. | left: 3 | list: Aruzhan 4, Daniyar 3, Timur 2
+T8 name="Timur" seats="2" -> Timur already has a reservation. Nothing was changed. | left: 3 | list: Aruzhan 4, Daniyar 3, Timur 2
+T9 name="Timur" seats="2" -> Reserved 2 seats for Timur. 3 seats left. | left: 3 | list: Aruzhan 4, Daniyar 3, Timur 2
+T9 name=" TIMUR " seats="1" -> TIMUR already has a reservation. Nothing was changed. | left: 3 | list: Aruzhan 4, Daniyar 3, Timur 2
+T10 name="Timur" seats="4" -> Reserved 4 seats for Timur. 1 seat left. | left: 1 | list: Aruzhan 4, Daniyar 3, Timur 4
+T10 name="Aliya" seats="2" -> Only 1 seat left. Nothing was saved. | left: 1 | list: Aruzhan 4, Daniyar 3, Timur 4
+T11 name="Timur" seats="2" -> The seat list cannot be read. Nothing was saved. | left: unknown | list: No data available
+T11 file afterwards: [{"name":
+--- extra probes
+seats "02" -> Choose a whole number of seats from 1 to 4. | left: 5
+seats empty -> Choose a whole number of seats from 1 to 4. | left: 5
+seats "-1" -> Choose a whole number of seats from 1 to 4. | left: 5
+name <script> -> Reserved 1 seat for . 4 seats left. | left: 4
+name <img onerror> -> Reserved 1 seat for . 4 seats left. | left: 4
+result HTML: Reserved 1 seat for <img src="x">. 4 seats left.
+list HTML: <!----><td data-column-key="name"><!----><div class="nrdb-table-cell-align" style="justify-content: start;">&lt;img src=x onerror=alert(1)&gt;</div></td><td data-column-key="seats"><!----><div class="nrdb-table-cell-align" style="justify-content: end;">1</div></td>
+alert dialogs: 0
+name <b>Timur</b> -> Reserved 1 seat for Timur. 4 seats left. | left: 4
+b elements in the message: 1
+name 40 chars -> Reserved 1 seat for xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx. 4 seats left. | left: 4
+name 41 chars -> Enter a name of 2 to 40 characters. | left: 5
+fast double click -> Timur already has a reservation. Nothing was changed. | left: 3 | file: [{"name":"Aruzhan","seats":4},{"name":"Daniyar","seats":3},{"name":"Timur","seats":2}]
+saved text {} -> Reserved 2 seats for Timur. 10 seats left. | left: 10 | file: [{},{"name":"Timur","seats":2}]
+saved text null -> Reserved 2 seats for Timur. 10 seats left. | left: 10 | file: [null,{"name":"Timur","seats":2}]
+saved text [null] -> Reserved 2 seats for Timur. 10 seats left. | left: 10 | file: [null,{"name":"Timur","seats":2}]
+saved text [{"name":"Aigerim","seats":"4"}] -> The seat list cannot be read. Nothing was saved. | left: unknown | file: [{"name":"Aigerim","seats":"4"}]
+second browser tab sees: Reserved 2 seats for Timur. 3 seats left.

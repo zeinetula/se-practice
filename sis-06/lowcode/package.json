@@ -1,0 +1,9 @@
+{
+  "name": "cinema-club-seat-desk-lowcode",
+  "private": true,
+  "scripts": { "start": "node-red -u . -s settings.js" },
+  "dependencies": {
+    "node-red": "4.1.18",
+    "@flowfuse/node-red-dashboard": "1.39.0"
+  }
+}
