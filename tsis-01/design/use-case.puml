@@ -1,0 +1,23 @@
+@startuml use-case
+' Behaviour: who uses the site and for what (US-01 ... US-08)
+left to right direction
+actor "Visitor\n(teacher, supervisor,\nclassmate)" as V
+actor "Owner (me)" as O
+rectangle "Personal website" {
+  usecase "Read about me, education\nand plans (US-01, US-04)" as UC1
+  usecase "Browse studied subjects (US-04)" as UC2
+  usecase "Open projects and GitHub (US-05)" as UC3
+  usecase "Switch language kk/ru/en\nand stay on the page (US-02)" as UC4
+  usecase "Send a message (US-06)" as UC5
+  usecase "Read the privacy statement (US-07)" as UC6
+  usecase "Read messages in the\nInfinityFree file manager" as UC7
+}
+V --> UC1
+V --> UC2
+V --> UC3
+V --> UC4
+V --> UC5
+V --> UC6
+UC5 ..> UC4 : <<include>>\nerrors in current language
+O --> UC7
+@enduml

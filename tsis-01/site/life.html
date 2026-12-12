@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interests — Ayan Zeinetula</title>
+  <meta name="description" content="Cinema, gym, games, philosophy, music and two Almaty half-marathons.">
+  <link rel="alternate" hreflang="kk" href="?lang=kk">
+  <link rel="alternate" hreflang="ru" href="?lang=ru">
+  <link rel="alternate" hreflang="en" href="?lang=en">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&family=Rubik+Spray+Paint&display=swap">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body data-page="life">
+  <a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">ayan<span>.</span>z</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main menu" data-i18n-attr="aria-label:nav.label">
+        <ul>
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="studies.html" data-i18n="nav.studies">Studies</a></li>
+          <li><a href="projects.html" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="life.html" aria-current="page" data-i18n="nav.life">Interests</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+        <button type="button" data-lang="kk" lang="kk" aria-pressed="false">Қаз</button>
+        <button type="button" data-lang="ru" lang="ru" aria-pressed="false">Рус</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="true">Eng</button>
+      </div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n="nav.menu">Menu</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head wrap">
+      <h1 data-i18n="life.title">Interests</h1>
+        <p class="lead" data-i18n="life.lead">What I do when I'm not studying.</p>
+    </div>
+    <section class="section wrap life">
+      <div>
+        <ul class="interests">
+          <li tabindex="0"><span data-i18n="i.cinema">Cinema</span><img class="pop" src="img/cinema.jpg" width="362" height="480" loading="lazy" alt="In a cinema lobby, sitting between a giant cup and a popcorn box" data-i18n-attr="alt:i.cinema.alt"></li>
+          <li tabindex="0"><span data-i18n="i.gym">Gym</span><img class="pop" src="img/gym.jpg" width="360" height="480" loading="lazy" alt="Climbing a bouldering wall" data-i18n-attr="alt:i.gym.alt"></li>
+          <li tabindex="0"><span data-i18n="i.games">Computer games</span><img class="pop" src="img/games.jpg" width="480" height="360" loading="lazy" alt="My computer with a game on the screen and a kitten asleep on the keyboard" data-i18n-attr="alt:i.games.alt"></li>
+          <li tabindex="0"><span data-i18n="i.philo">Philosophy</span><img class="pop" src="img/philo.jpg" width="360" height="480" loading="lazy" alt="Thinking in front of a graffiti wall" data-i18n-attr="alt:i.philo.alt"></li>
+          <li tabindex="0"><span data-i18n="i.music">Music</span><img class="pop" src="img/music.jpg" width="301" height="480" loading="lazy" alt="Playing an old upright piano" data-i18n-attr="alt:i.music.alt"></li>
+        </ul>
+      </div>
+      <div aria-labelledby="run-title">
+        <h2 class="tape tape--r" id="run-title" data-i18n="life.run.title">Running</h2>
+        <figure class="bib" role="img" aria-label="I have run two half-marathons in Almaty, 21.1 km each." data-i18n-attr="aria-label:life.run.text">
+          <span class="holes" aria-hidden="true"></span>
+          <div class="bib-band" aria-hidden="true"><span data-i18n="bib.event">Half-marathon</span> <span data-i18n="bib.city">Almaty</span></div>
+          <div class="bib-num" aria-hidden="true"><span data-i18n="bib.distance">21.1 km</span></div>
+          <div class="bib-foot" aria-hidden="true">×2 <span data-i18n="bib.times">times</span></div>
+        </figure>
+        <p class="run-text" data-i18n="life.run.text">I have run two half-marathons in Almaty, 21.1 km each.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Ayan Zeinetula · <span data-i18n="footer.note">Built with Claude Code for TSIS 1, KBTU, 2026</span></span>
+      <nav aria-label="Footer links" data-i18n-attr="aria-label:footer.label">
+        <a href="https://github.com/Zeinetula" rel="noopener" target="_blank"><span data-i18n="footer.github">GitHub</span> <span class="sr-only" data-i18n="common.newtab">(opens in a new tab)</span></a>
+        <a href="privacy.html" data-i18n="footer.privacy">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

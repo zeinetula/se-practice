@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ayan Zeinetula — Information Systems student at KBTU</title>
+  <meta name="description" content="Personal site of Ayan Zeinetula, a third-year Information Systems student at KBTU in Almaty.">
+  <link rel="alternate" hreflang="kk" href="?lang=kk">
+  <link rel="alternate" hreflang="ru" href="?lang=ru">
+  <link rel="alternate" hreflang="en" href="?lang=en">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&family=Rubik+Spray+Paint&display=swap">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body data-page="home">
+  <a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">ayan<span>.</span>z</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main menu" data-i18n-attr="aria-label:nav.label">
+        <ul>
+          <li><a href="index.html" aria-current="page" data-i18n="nav.home">Home</a></li>
+          <li><a href="studies.html" data-i18n="nav.studies">Studies</a></li>
+          <li><a href="projects.html" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="life.html" data-i18n="nav.life">Interests</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+        <button type="button" data-lang="kk" lang="kk" aria-pressed="false">Қаз</button>
+        <button type="button" data-lang="ru" lang="ru" aria-pressed="false">Рус</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="true">Eng</button>
+      </div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n="nav.menu">Menu</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wall" aria-labelledby="name">
+      <div class="wrap">
+        <div>
+          <h1 class="tag" id="name"><span>Ayan</span> <span>Zeinetula</span></h1>
+          <p class="hero-meta" data-i18n="home.meta">Information Systems · 3rd year · KBTU</p>
+          <p class="hero-intro" data-i18n="home.intro">I'm a third-year Information Systems student at Kazakh-British Technical University in Almaty. Outside of class I run, train at the gym, play music and read philosophy.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="projects.html" data-i18n="home.cta.projects">See projects</a>
+            <a class="btn btn--ghost" href="contact.html" data-i18n="home.cta.contact">Write to me</a>
+          </div>
+        </div>
+        <img class="photo" src="img/ayan.jpg" width="360" height="450" alt="Ayan Zeinetula on wooden steps, showing a peace sign" data-i18n-attr="alt:home.photo.alt">
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="edu-title">
+      <h2 class="tape" id="edu-title" data-i18n="home.edu.title">Education</h2>
+      <div class="grid-2">
+        <article class="card">
+          <p class="meta" data-i18n="home.edu.kbtu.meta">University · Almaty</p>
+          <h3 data-i18n="home.edu.kbtu.name">Kazakh-British Technical University</h3>
+          <p data-i18n="home.edu.kbtu.detail">Bachelor's, Information Systems · 3rd year, in progress</p>
+        </article>
+        <article class="card">
+          <p class="meta" data-i18n="home.edu.school.meta">School</p>
+          <h3 data-i18n="home.edu.school.name">Dostyq school</h3>
+          <p data-i18n="home.edu.school.detail">Secondary school, finished before KBTU</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="plans-title">
+      <h2 class="tape tape--r" id="plans-title" data-i18n="home.plans.title">Plans</h2>
+      <p class="lead" data-i18n="home.plans.text">After my bachelor's I want to stay on the academic track: a master's degree first, then a doctorate.</p>
+      <ol class="path">
+        <li class="is-now"><span data-i18n="home.plans.step1">Bachelor's</span> <small data-i18n="home.plans.step1.when">now</small></li>
+        <li><span data-i18n="home.plans.step2">Master's</span></li>
+        <li><span data-i18n="home.plans.step3">Doctorate</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Ayan Zeinetula · <span data-i18n="footer.note">Built with Claude Code for TSIS 1, KBTU, 2026</span></span>
+      <nav aria-label="Footer links" data-i18n-attr="aria-label:footer.label">
+        <a href="https://github.com/Zeinetula" rel="noopener" target="_blank"><span data-i18n="footer.github">GitHub</span> <span class="sr-only" data-i18n="common.newtab">(opens in a new tab)</span></a>
+        <a href="privacy.html" data-i18n="footer.privacy">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

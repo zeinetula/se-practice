@@ -1,0 +1,17 @@
+@startuml sequence-language-switch
+' Behaviour: switching the language keeps the visitor on the same page (AC-02)
+actor Visitor
+participant "Browser\n(projects.html)" as B
+participant "js/i18n.js" as JS
+participant "localStorage" as LS
+participant "i18n/kk.json" as JSON
+Visitor -> B : press ҚАЗ
+B -> JS : click handler (data-lang="kk")
+JS -> LS : setItem("lang", "kk")
+JS -> JSON : fetch("i18n/kk.json")
+JSON --> JS : { "nav.home": "Басты бет", ... }
+JS -> B : fill every [data-i18n] element
+JS -> B : <html lang="kk">, document.title, meta description
+JS -> B : history.replaceState(?lang=kk) — same page
+B --> Visitor : projects page in Kazakh
+@enduml

@@ -1,0 +1,26 @@
+# Site-wide settings for InfinityFree (Apache).
+
+# Only HTTPS (NFR-05). InfinityFree sits behind a proxy, so also check X-Forwarded-Proto.
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Our own 404 page in three languages (FR-10).
+ErrorDocument 404 /404.html
+
+# UTF-8 for HTML and JSON, so Kazakh letters are never garbled.
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .json .css .js
+
+# No folder listings.
+Options -Indexes
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "DENY"
+  # Review R3: remember HTTPS for a year, and allow only our own files plus Google Fonts.
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'"
+</IfModule>
