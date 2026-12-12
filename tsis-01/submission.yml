@@ -60,10 +60,10 @@ review_findings:
   - "NFR-07: English text duplicated in the HTML and en.json (R6); kept as the deliberate no-JS fallback, design decision 1 - rejected"
 
 honesty:
-  free_plans_only:              # yes | no   no subscription, host or domain was bought
-  content_truthful:             # yes | no   every fact about me on the site is true
-  no_private_data_published:    # yes | no   no student ID, address, phone, grades or documents
-  permissions_obtained:         # yes | no   for anything about another person (yes if there is none)
-  translations_reviewed:        # yes | no   I reviewed every language myself
-  runs_unedited:                # yes | no   every prompt, response and result is pasted as it was
-  ai_usage_disclosed:           # yes | no   AI_USAGE.md and ai-evidence.md are complete
+  free_plans_only:              yes 
+  content_truthful:             yes
+  no_private_data_published:    yes
+  permissions_obtained:         yes
+  translations_reviewed:        yes
+  runs_unedited:                yes
+  ai_usage_disclosed:           no
