@@ -512,7 +512,6 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | L1 | the plan line in §1 is still TO CONFIRM |
 | L10 | T-18 (Firefox and a phone browser) not run yet; there is no Firefox on my laptop |
 | L11 | the test with another person (§7.4) not done yet |
-| L15 | the reflection (§10) is not written yet |
 
 ---
 
