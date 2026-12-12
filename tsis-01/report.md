@@ -217,8 +217,8 @@ Every page: header (name, menu, ҚАЗ | РУС | ENG), footer (GitHub, privacy)
 
 | Diagram | Kind | File in `design/` |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | design/use-case.puml (use case), design/sequence-language-switch.puml (sequence) |
-| Structure | component or class | design/component.puml (component) |
+| Behaviour | use-case or sequence | design/use-case.puml (use case), design/sequence-language-switch.puml (sequence); rendered copies to view: use-case.png / .pdf, sequence-language-switch.png / .pdf |
+| Structure | component or class | design/component.puml (component); rendered copy to view: component.png / .pdf |
 
 ### 4.3 Architecture
 
