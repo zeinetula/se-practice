@@ -13,7 +13,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Vibe-coding platform and plan (`free` and its name) | Claude Code (Code tab of the Claude desktop app), plan: TO CONFIRM |
+| Vibe-coding platform and plan (`free` and its name) | Claude Code (Code tab of the Claude desktop app), plan: free |
 | Assistant (tool) | Claude Code |
 | Exact model (with its version, or `not displayed`) | claude-opus-5-5 (Claude Opus 5.5) |
 | Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | static HTML5, one hand-written CSS file, vanilla JavaScript (ES2020) for the language switch, one small PHP script for the contact form; no CSS framework, no build step |
@@ -125,7 +125,7 @@ is optional: a question you asked me, and the answer, if any.
 | CP2 Design | 2026-12-07 | 78dac27 | none | §4 and design/: sitemap, desktop and mobile wireframes (SVG), use-case, sequence and component diagrams in PlantUML, architecture, three decisions, reused parts |
 | CP3 Prototype | 2026-12-07 | 776c8c3 | none | first AI output in site/, unchanged; then c7c156b fixed the overflow T-05 found at 360 px and translated the last English labels, 3f6a33e added a favicon |
 | CP4 Quality | 2026-12-07 | 3d26a8c | none | §5–§8: clean-up, translations table, 17 executed tests, the agentic review and its ten findings applied or rejected (R1–R10) |
-| CP5 Launch | 2026-12-07 | 2aeb1e1 | none | deployed to InfinityFree (if0_43636248) with deploy.py; T-19 and §9.2 checked on the public URL; launch and language screenshots in evidence/ (2026-12-12); TO DO: T-18, user test, reflection, tag |
+| CP5 Launch | 2026-12-07 | 2aeb1e1 | none | deployed to InfinityFree (if0_43636248) with deploy.py; T-19 and §9.2 checked on the public URL; launch and language screenshots in evidence/ (2026-12-12); T-18 on my phone and the user test on 2026-12-12; TO DO: tag |
 
 ---
 
@@ -375,7 +375,7 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 | T-17 | navigation | press the privacy link in the footer of projects.html in Kazakh (AC-07) | the privacy page opens in Kazakh | privacy.html?lang=kk, title "Құпиялылық — Ayan Zeinetula" | PASS | local: python -m http.server, Claude desktop built-in browser (Chromium), 2026-12-07 |
 | T-20 | language switching | press Қаз on index.html in Russian, after the transitions were added | the texts cross-fade through a view transition and the page stays | document.startViewTransition was called, the texts became Kazakh, html lang=kk, the helper class lang-switch was removed after the animation | PASS | local: python -m http.server, Claude desktop built-in browser (Chromium), 2026-12-07 |
 | T-21 | responsive layout | overflow scan at 320 and 360 px on all 7 pages × 3 languages (42 pairs), after the transitions were added | no page wider than the screen | first run at 320 px: index.html 7 px too wide (the plans path: "Магистратура", "Докторантура" did not fit a third of the row); fixed by stacking the path under 480 px and a tighter header under 380 px; rerun: 0 on all 42 | PASS | local: python -m http.server, Claude desktop built-in browser (Chromium), 2026-12-07 |
-| T-18 | browser compatibility | TO DO BY ME: open the site in Firefox and in the phone's own browser | same layout and switch | not run yet | not run | TO DO |
+| T-18 | browser compatibility | open the public site in my phone's own browser: the pages, the menu and the language switch (Firefox not run: there is no Firefox on my laptop) | same layout and switch as on the desktop | the site opens and works on my phone | PASS | deployed: https://ayan-zeinetula.infinityfreeapp.com, my phone's own browser, 2026-12-12 |
 | T-19 | deployed-site | on the public URL: send a real message from the Russian contact page; open /data/messages.log; open /nothing-here?lang=kk (AC-09); open the http:// address; request every page and file | saved and confirmed in Russian; 403; our 404 page in Kazakh; redirect to https; all 200 | status=sent with "Спасибо, сообщение сохранено…"; /data/messages.log → 403 Forbidden; /nothing-here → 404 with "Бет табылмады — Ayan Zeinetula"; http://…/studies.html → https://…/studies.html; 15 pages and files 200; CSP and nosniff headers present, HSTS not sent by the host | PASS | deployed: https://ayan-zeinetula.infinityfreeapp.com, Claude desktop built-in browser (Chromium), 2026-12-07 |
 
 ### 7.3 Automated checks
@@ -413,7 +413,7 @@ With at least one other person. Their role, not their name.
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
-| | | | |
+| a friend, not a student of this course | opened the public site and used it | everything worked; no problems found | nothing |
 
 ### 7.5 Security and dependability
 
@@ -488,7 +488,7 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 | Release tag | tsis-01-release (TO DO: create and push) |
 | Launch date | 2026-12-07 |
 | Hosting limitations | free subdomain only, with the host's shared certificate; first visits pass InfinityFree's anti-bot check, which adds ?i=1 to the address; a new domain can take up to 72 hours to reach every DNS resolver; mail() not used, messages are read in the file manager |
-| Known limitations | without JavaScript only English is shown; page transitions animate only in Chromium browsers and Safari 18+; Firefox and a real phone not tested yet (T-18) |
+| Known limitations | without JavaScript only English is shown; page transitions animate only in Chromium browsers and Safari 18+; Firefox not tested (T-18 covers my phone only) |
 
 ### 9.2 Checks on the deployed site
 
