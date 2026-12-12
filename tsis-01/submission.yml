@@ -14,31 +14,31 @@ schema: 1
 assignment: "tsis-01"           # do not edit
 
 student:
-  name:                         # as in the university register
-  student_id:                   # e.g. 00X000000  (here only: never on the website)
-  group:                        # your group code, as in the timetable
-  github:                       # username only, not a URL
+  name: "Ayan Zeinetula"       # as in the university register
+  student_id: "24B031804"      # e.g. 00X000000  (here only: never on the website)
+  group: "Monday 16:00"        # your group code, as in the timetable
+  github: "zeinetula"          # username only, not a URL
 
 assistant:
-  tool:                         # the vibe-coding platform or assistant, e.g. Bolt.new, Lovable, Cursor
-  model:                        # exactly as in report.md section 1, or: not displayed
+  tool: "Claude Code (Code tab of the Claude desktop app)"   # the vibe-coding platform or assistant, e.g. Bolt.new, Lovable, Cursor
+  model: "claude-opus-5-5 (Claude Opus 5.5)"   # exactly as in report.md section 1, or: not displayed
 
 site:                           # exactly as in report.md section 9.1
   url: "https://ayan-zeinetula.infinityfreeapp.com"   # HTTPS, no student ID
-  final_commit:                 # the commit the release was built from
-  release_tag:                  # e.g. tsis-01-release
+  final_commit: "2aeb1e1"      # the commit the release was built from
+  release_tag: "tsis-01-release"   # e.g. tsis-01-release
   launch_date: "2026-12-07"
   languages: [kk, ru, en]
   authentication: none
 
 counts:                         # the checker prints these under --json "measured"
-  functional_requirements:      # FR rows in report.md 2.2
-  nonfunctional_requirements:   # NFR rows in report.md 2.2
-  user_stories:                 # US rows in report.md 2.3
-  acceptance_criteria:          # AC rows in report.md 2.3
-  tests:                        # executed tests in report.md 7.2
-  tests_passed:                 # of those, PASS
-  exchanges:                    # complete exchanges in ai-evidence.md
+  functional_requirements: 10   # FR rows in report.md 2.2
+  nonfunctional_requirements: 7 # NFR rows in report.md 2.2
+  user_stories: 8               # US rows in report.md 2.3
+  acceptance_criteria: 9        # AC rows in report.md 2.3
+  tests: 20                     # executed tests in report.md 7.2
+  tests_passed: 19              # of those, PASS
+  exchanges: 3                  # complete exchanges in ai-evidence.md
 
 checker:                        # from your LAST run of python tests/check_tsis.py
   pass:
@@ -53,9 +53,11 @@ review_findings:
   # NFR-01), a story (US-01), a criterion (AC-01), a test (T-01), or a file.
   # Worthless:        "The agent found some accessibility problems"
   # Worth everything: "NFR-03: site/index.html had 4 images without alt; axe flagged them, fixed in a1b2c3d - accepted"
-  -
-  -
-  -
+  - "FR-09/AC-03: site/css/style.css hid the phone menu with no JS fallback (R4); menu.js now adds class js and the CSS hides the menu only under .js, fixed in 3d26a8c - accepted"
+  - "NFR-05: site/contact.php had no rate limit or log size cap (R2); 5 posts per IP hash per hour and a 1 MB cap, fixed in 3d26a8c - accepted"
+  - "FR-07/AC-06: site/contact.php treated a no-JS visitor as a bot because started was 0 (R1); the timer now applies only when JS set it, fixed in 3d26a8c - corrected"
+  - "AC-06: site/js/contact.js accepted Cyrillic e-mails that PHP refused (R5); the browser now uses the same ASCII rule, fixed in 3d26a8c - corrected"
+  - "NFR-07: English text duplicated in the HTML and en.json (R6); kept as the deliberate no-JS fallback, design decision 1 - rejected"
 
 honesty:
   free_plans_only:              # yes | no   no subscription, host or domain was bought

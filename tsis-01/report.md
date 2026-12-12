@@ -125,7 +125,7 @@ is optional: a question you asked me, and the answer, if any.
 | CP2 Design | 2026-12-07 | 78dac27 | none | §4 and design/: sitemap, desktop and mobile wireframes (SVG), use-case, sequence and component diagrams in PlantUML, architecture, three decisions, reused parts |
 | CP3 Prototype | 2026-12-07 | 776c8c3 | none | first AI output in site/, unchanged; then c7c156b fixed the overflow T-05 found at 360 px and translated the last English labels, 3f6a33e added a favicon |
 | CP4 Quality | 2026-12-07 | 3d26a8c | none | §5–§8: clean-up, translations table, 17 executed tests, the agentic review and its ten findings applied or rejected (R1–R10) |
-| CP5 Launch | 2026-12-07 | TO DO | | deployed to InfinityFree (if0_43636248) with deploy.py; T-19 and §9.2 checked on the public URL; TO DO: screenshots, T-18, user test, reflection, tag |
+| CP5 Launch | 2026-12-07 | 2aeb1e1 | none | deployed to InfinityFree (if0_43636248) with deploy.py; T-19 and §9.2 checked on the public URL; launch and language screenshots in evidence/ (2026-12-12); TO DO: T-18, user test, reflection, tag |
 
 ---
 
@@ -419,7 +419,7 @@ With at least one other person. Their role, not their name.
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | done | the free subdomain is covered by InfinityFree's system-wide certificate (custom certificates are not offered for free subdomains); http://…/studies.html redirects to https (T-19); the HSTS header from .htaccess is not passed by the host, the CSP header is |
+| HTTPS | done | the free subdomain is covered by InfinityFree's system-wide certificate (custom certificates are not offered for free subdomains); http://…/studies.html redirects to https (T-19); on 2026-12-07 the HSTS header did not show up; on 2026-12-12 the public pages send HSTS (max-age=31536000), CSP, nosniff, X-Frame-Options DENY and Referrer-Policy (read with fetch() in the browser; curl gets only the host's anti-bot page) |
 | Input validation | done on both sides | js/contact.js checks name, e-mail and length (T-09–T-11); contact.php checks them again with the same e-mail rule, length limits 100 / 254 / 2000, a honeypot, a 3-second timer, 5 messages per visitor per hour and a 1 MB cap on the log (R1, R2); nothing typed is printed back into a page; CSP allows only our own scripts |
 | Secret handling | no secrets exist | the site needs no keys; grep for password, secret, token, api key, ftp in site/ found nothing; checker W2 PASS; data/messages.log and data/rate.json are in site/.gitignore; InfinityFree and GitHub passwords are only in my password manager |
 | Authentication (`none`, or the threat model) | none | there is no login and nothing private on the site; messages are read only in the InfinityFree file manager, behind my account login |
@@ -466,7 +466,7 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 | --- | --- | --- | --- | --- |
 | 1 | R4: on a phone without JavaScript the menu is hidden and the button does nothing (FR-09, AC-03) | accepted | a visitor must always be able to navigate; I confirmed it by reading the CSS: .site-nav was display:none under 760 px with no JS fallback | 3d26a8c: js/menu.js adds class js to html; CSS hides the menu only under .js; test T-07 still PASS |
 | 2 | R2: contact.php has no rate limit and no size cap, so a bot can fill the disk (NFR-05) | accepted | InfinityFree has a disk and inode quota; one bot could break the form for everyone | 3d26a8c: 5 messages per visitor per hour (IP stored only as a hash), refuse once the log passes 1 MB |
-| 3 | R3: no HSTS and no Content-Security-Policy (NFR-05) | accepted | HSTS closes the first-request downgrade; CSP blocks injected scripts; I moved the only inline style (404.html) into the CSS first | 3d26a8c: .htaccess sends both headers; TO DO: curl -I on the public URL to see that InfinityFree passes them |
+| 3 | R3: no HSTS and no Content-Security-Policy (NFR-05) | accepted | HSTS closes the first-request downgrade; CSP blocks injected scripts; I moved the only inline style (404.html) into the CSS first | 3d26a8c: .htaccess sends both headers; checked on the public URL on 2026-12-12: both arrive |
 | 4 | R7: the footer GitHub links open a new tab without saying so (WCAG 3.2.5) | accepted | the projects and contact links already said it; the footer was inconsistent | 3d26a8c: "(opens in a new tab)" in all 7 footers, translated |
 | 5 | R1: without JavaScript the timer field is 0, so a real person is treated as a bot and told "sent" while nothing is saved (FR-07, AC-06) | corrected | the bug is real, but the suggested fix (a signed server time stamp or a session) is too much for this form; I kept the honeypot for everyone and apply the 3-second timer only when JS filled the field | 3d26a8c: contact.php line with ($started > 0 && …) |
 | 6 | R5: the browser accepts имя@пример.рф but PHP refuses it, and the visitor loses the text (AC-06) | corrected | accepted the problem, not the whole fix: the browser now uses the same ASCII rule as PHP, so the error appears before sending; I did not add per-field errors from the server | 3d26a8c: new regex in js/contact.js; T-11 PASS |
@@ -484,10 +484,10 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 | | |
 | --- | --- |
 | Public URL (https://…) | https://ayan-zeinetula.infinityfreeapp.com |
-| Final commit | 76b644e (site/ as uploaded with deploy.py on 2026-12-07) |
+| Final commit | 2aeb1e1 (site/ as uploaded with deploy.py; the interest photos and style.css?v=2 are the last change to the site) |
 | Release tag | tsis-01-release (TO DO: create and push) |
 | Launch date | 2026-12-07 |
-| Hosting limitations | free subdomain only, with the host's shared certificate; the host strips the HSTS header; first visits pass InfinityFree's anti-bot check, which adds ?i=1 to the address; a new domain can take up to 72 hours to reach every DNS resolver; mail() not used, messages are read in the file manager |
+| Hosting limitations | free subdomain only, with the host's shared certificate; first visits pass InfinityFree's anti-bot check, which adds ?i=1 to the address; a new domain can take up to 72 hours to reach every DNS resolver; mail() not used, messages are read in the file manager |
 | Known limitations | without JavaScript only English is shown; page transitions animate only in Chromium browsers and Safari 18+; Firefox and a real phone not tested yet (T-18) |
 
 ### 9.2 Checks on the deployed site
